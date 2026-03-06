@@ -41,3 +41,37 @@
     * Make sure all required files (`app.py`, `tests/test_app.py`, `requirements.txt`, `CONTRIBUTIONS.md`, `.gitignore`) are  in the PR.
     * Assign the Team TA as a reviewer for the PR.
     * Confirm that all team members have successfully run `git pull` and can verify the app and tests locally.
+---
+# ICEX_MJ02: The Silliness Detector
+* **Date:** 2026-03-05
+* **Team Members Present:** `@sjpagano`, `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
+* **Roles:**
+    * Repo Admin: `@aidtison`
+    * Process Lead: `@sjpagano`
+    * Dev Lead: `@tiffyou`, `@pp31`
+    * QA Sentinel: `@patelprr`
+* **OS Inventory:**
+    * `@aidtison` — [Windows 11]
+    * `@tiffyou` — [Windows 11]
+    * `@pp31` — [MacOS Tahoe 26.3]
+    * `@patelprr` — [MacOS Tahoe 26.2]
+    * `@sjpagano` — [Windows 11]
+* **Runner that picked up the first push:** `@sjpagano (Windows)`
+* **Summary of Work:** Configured self-hosted runners on all team members' laptops,
+  wired up the GitHub Actions CI workflow, diagnosed and fixed the heterogeneous
+  environment problem.
+
+* **Planted Problem:**
+    * **What was the problem?** [Symptom — what did the job log show?]
+	The CI Workflow didn't define a python environment explicitly so it used whatever python the runner had installed.
+    * **Which runners failed / which passed?** [Be specific — OS matters here]
+	All runners passed, so the information above about our OS Inventory applies to all the passing runners
+    * **Diagnostic process:** [What did you check? What told you where the problem was?]
+	We didn't directly get errors from the runners, but still managed to find the issue. It seemed to have to do with the different python versions the runners had.
+    * **Fix applied:** [What changed in ci.yml and why does it solve the problem?]
+	To fix this we added the python setup in the CI workflow so every runner uses the same python version
+
+* **Forward hook:** Your CI pipeline now runs tests on every push. Next session
+  (ICEX_MJ03), your data moves out of a Python list and into a real database.
+  Think about what your CI pipeline will need to know about the database
+  before the tests can run against it.
