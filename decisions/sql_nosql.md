@@ -78,4 +78,4 @@ One of the key requirements in the Vision is the **right-to-erasure obligation i
 ---
 
 ### Affirmation — @samuel
-
+I recommend using PostgreSQL because its normalized relational model and ACID transactions satisfy the Vision’s requirement for three-dimensional attributed ratings linked to user identity, allowing for many-to-many and many-to-one relationships and efficient indexed joins. Its mutability and transactional guarantees are perfect for the Right-to-erasure obligation across jurisdictions, and its indexing, partitioning, materialized views and replication patterns make meeting the 2 million jokes; sub-200ms response on browse queries performance target possible.
