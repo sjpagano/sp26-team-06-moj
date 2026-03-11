@@ -1,10 +1,10 @@
 #### ICEX_MJ01: Founding the Ministry
 * **Date:** 2026-03-03
-* **Team Members Present:** `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`, `@sjpagano`
+* **Team Members Present:** `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
 * **Roles:**
     * Repo Admin: `@aidtison`
     * Process Lead: `@tiffyou`
-    * Dev Lead: `@pp31`, `@sjpagano`
+    * Dev Lead: `@pp31`
     * QA Sentinel: `@patelprr`
 * **Summary of Work:** 
     * Set up the Ministry of Jokes Flask web app.
