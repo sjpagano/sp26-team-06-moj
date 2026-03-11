@@ -1,1 +1,79 @@
+# SQL vs NoSQL Decision Record
+
+---
+
+# 1. Decision Summary
+
+After reviewing individual research and discussing the Ministry of Jokes system requirements, the team decided to use **PostgreSQL (SQL relational database)** as the database engine.
+
+The first reason is that the MoJ data model is highly relational. The system stores users, jokes, ratings with three dimensions (funniness, appropriateness, originality), AI quality scores, and activity logs. These entities are strongly connected through relationships such as users submitting jokes and users rating jokes. A relational database like PostgreSQL provides foreign keys, constraints, and joins that maintain these relationships reliably.
+
+The second reason is performance for browse queries. The Ministry Vision requires supporting **2 million jokes with sub-200ms browse queries**. SQL databases are optimized for indexed searches, aggregations, and joins, which are necessary for features like finding top-rated jokes, retrieving jokes by a user, and comparing AI scores to user ratings.
+
+---
+
+# 2. Strongest Counterargument
+
+The strongest argument for choosing **a NoSQL database such as MongoDB** is flexibility and scalability. NoSQL databases allow schema-less document storage, which makes it easier to evolve the data model over time without modifying rigid table structures.
+
+For example, jokes could be stored as documents containing metadata, tags, AI scores, and rating summaries in one place. This could reduce the need for joins and potentially improve performance for certain read operations. Additionally, NoSQL systems often support horizontal scaling more easily, which could be beneficial if the Ministry grows significantly beyond the projected **600,000 users**.
+
+While these advantages are real, the team determined that the relational structure of the MoJ data model makes SQL a better overall fit.
+
+---
+
+# 3. Ethical Challenge
+
+## Hardest Data Minimization / Right-to-Erasure Problem
+
+The most difficult ethical challenge involves implementing **user deletion while preserving system integrity**.
+
+User accounts connect to multiple tables, including:
+
+- users
+- ratings
+- jokes
+- activity_logs
+
+Each rating connects a user to a joke and includes three rating values. If a user exercises their **right to erasure**, the system must remove the user’s identity and related records. However, removing these ratings could change the **average rating scores or rankings for jokes**, which affects how jokes appear in browse results.
+
+Deleting a user therefore requires recalculating or updating aggregate rating statistics while ensuring the system remains consistent.
+
+## When This Becomes Concrete
+
+This issue becomes concrete when the team implements the **ratings system and user account management**, which will occur during **Cycle 2 of development** when database schema design and deletion rules are finalized. At that stage, the system must either properly support cascading deletion or deliberately anonymize rating records while preserving statistical calculations.
+
+---
+
+# 4. Synthesis Reflection
+
+During the meeting discussion, the team realized that the **complexity of the ratings system** was more significant than initially considered during individual research. Several members originally focused on scalability arguments, but the discussion highlighted that maintaining **data integrity across users, jokes, and ratings** is the central technical challenge. The meeting helped shift the focus from general database comparisons to how each model supports the actual MoJ data relationships.
+
+---
+
+# 5. Individual Positions
+
+### Affirmation — @tiffany
+
+
+
+---
+
+### Affirmation — @aidan
+
+
+---
+
+### Affirmation — @pratik
+
+
+---
+
+### Affirmation — @prakruti
+
+One of the key requirements in the Vision is the **right-to-erasure obligation in every jurisdiction where the Ministry operates**. Implementing this requirement requires removing user data and all related records consistently. PostgreSQL supports cascading deletes and strong referential integrity, which makes it easier to remove linked data across multiple tables such as ratings and activity logs. Because the MoJ data model is highly relational, a SQL database provides the most reliable approach for implementing deletion policies correctly.
+
+---
+
+### Affirmation — @samuel
 
