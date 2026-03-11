@@ -66,7 +66,7 @@ During the meeting discussion, the team realized that the **complexity of the ra
 
 ### Affirmation — @pratik
 ** PostgreSQL.**
- The Vision requires three-dimensional attributed ratings linked to user identity and scale to 600,000 users with millions of jokes, and that structure is naturally relational because one user can rate many jokes and one joke can be rated by many users. PostgreSQL fits this cleanly with join tables and reliable queries across connected data, which matters for browse queries and analytics as the dataset grows. The Vision also requires right-to-erasure in every jurisdiction, and PostgreSQL makes it easier to delete a user and consistently remove linked records using enforced relationships; the hard part is not the delete itself but deciding how to recompute aggregates like joke averages and rankings after ratings are removed, which we will need to handle once we introduce rating summaries or leaderboards.
+The Vision requires three-dimensional attributed ratings linked to user identity and scale to 600,000 users with millions of jokes, and that structure is naturally relational because one user can rate many jokes and one joke can be rated by many users. PostgreSQL fits this cleanly with join tables and reliable queries across connected data, which matters for browse queries and analytics as the dataset grows. The Vision also requires right-to-erasure in every jurisdiction, and PostgreSQL makes it easier to delete a user and consistently remove linked records using enforced relationships; the hard part is not the delete itself but deciding how to recompute aggregates like joke averages and rankings after ratings are removed, which we will need to handle once we introduce rating summaries or leaderboards.
 
 ---
 
