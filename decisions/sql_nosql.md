@@ -60,6 +60,7 @@ During the meeting discussion, the team realized that the **complexity of the ra
 ---
 
 ### Affirmation — @aidan
+The Vision specifies a requirement for sub-200ms response times on browse queries while supporting a dataset of 2 million jokes and hundreds of thousands of users. Meeting this requirement depends heavily on efficient querying and indexing across structured data. PostgreSQL provides strong indexing strategies, query planning, and aggregation capabilities that make it well-suited for retrieving and sorting jokes by criteria such as rating averages, submission time, or topic tags. These browse queries will likely involve combining information from multiple entities, including jokes, ratings, and users. A relational database allows these relationships to be expressed directly through indexed tables and join operations, which helps maintain predictable performance as the dataset grows. Given the Vision’s emphasis on fast browse queries at scale, PostgreSQL provides a reliable and well-understood path to achieving the required response times without introducing the data duplication or query complexity that a document-oriented NoSQL system might require.
 
 
 ---
