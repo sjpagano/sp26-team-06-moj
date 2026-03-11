@@ -9,6 +9,8 @@ on:
 jobs:
   test:
     runs-on: self-hosted
+    env:
+      RUNNER_TOOL_CACHE: ${{ github.workspace }}/.toolcache
 
     steps:
       - uses: actions/checkout@v4
