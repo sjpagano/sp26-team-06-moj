@@ -75,3 +75,56 @@
   (ICEX_MJ03), your data moves out of a Python list and into a real database.
   Think about what your CI pipeline will need to know about the database
   before the tests can run against it.
+---
+# ICEX_MJ03: The Official Ledgers
+* **Date:** 2026-03-10
+* **Team Members Present:** `@sjpagano`, `@tiffyou`, `@pp31`, `@aidtison`
+* **Roles:**
+    * Repo Admin: `@patelprr`
+    * Process Lead: `@aidtison`
+    * Dev Lead: `@sjpagano`, `tiffyou`
+    * QA Sentinel: `@pp31`
+* **Summary of Work:** Defined User and Joke SQLAlchemy models, wired the App Factory
+  pattern with Flask-Migrate, initialized the database, and documented schema decisions
+  including deliberate data capture choices for v1.
+
+## Planted Problem
+* **What was the problem?**
+  Models imported db from app, and app imports models, so it was circular and never imported the database
+  To solve this we moved the db definition to a new python file called extensions.py, and imported db from there.
+
+## Forward Hook
+Your schema is the foundation every future ICEX builds on. Next week (ICEX_MJ04),
+you will write tests that verify this schema behaves correctly under valid input,
+boundary conditions, and invalid input — at all three levels of the test taxonomy.
+The decisions you documented today in `docs/schema.md` are the behaviors you will
+be testing tomorrow.
+---
+# ICEX_MJ04: Upgrading the Detector
+* **Date:** 2026-03-12
+* **Team Members Present:** `@sjpagano`, `@aidtison`, `@tiffyou`, `@pp31`
+* **Roles:**
+    * Repo Admin: `@pp31`
+    * Process Lead: `@sjpagano`
+    * Dev Lead: `@aidtison`
+    * QA Sentinel: `@tiffyou`
+* **Summary of Work:** Added a parallel flake8 linting CI job; wrote a
+  three-level test suite for POST /jokes using GIVEN/WHEN/THEN format;
+  ran pytest --cov and observed coverage output.
+
+## Coverage Output
+[Paste pytest –cov –cov-report=term-missing output here verbatim]
+## Individual Extension Route Assignments
+| Team Member | Claimed Route / Function |
+|---|---|
+| `@sjpagano` | "ADD ROUTE HERE" |
+| `@pp31` | "ADD ROUTE HERE" |
+| `@aidtison` | "ADD ROUTE HERE" |
+| `@tiffyou` | "ADD ROUTE HERE" |
+
+## Forward Hook
+Your test suite now specifies what POST /jokes should do — at every level.
+Next week (Cycle 1 Close), your team will assess the health of the full
+test suite across all routes. The gap between what you tested today and
+what the full app does is the gap you will document in the Test Health block.
+Start thinking now: which routes have no tests at all?
