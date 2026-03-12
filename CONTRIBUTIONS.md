@@ -75,3 +75,27 @@
   (ICEX_MJ03), your data moves out of a Python list and into a real database.
   Think about what your CI pipeline will need to know about the database
   before the tests can run against it.
+---
+# ICEX_MJ03: The Official Ledgers
+* **Date:** 2026-03-10
+* **Team Members Present:** `@sjpagano`, `@tiffyou`, `@pp31`, `@aidtison`
+* **Roles:**
+    * Repo Admin: `@patelprr`
+    * Process Lead: `@aidtison`
+    * Dev Lead: `@sjpagano`, `tiffyou`
+    * QA Sentinel: `@pp31`
+* **Summary of Work:** Defined User and Joke SQLAlchemy models, wired the App Factory
+  pattern with Flask-Migrate, initialized the database, and documented schema decisions
+  including deliberate data capture choices for v1.
+
+## Planted Problem
+* **What was the problem?**
+  Models imported db from app, and app imports models, so it was circular and never imported the database
+  To solve this we moved the db definition to a new python file called extensions.py, and imported db from there.
+
+## Forward Hook
+Your schema is the foundation every future ICEX builds on. Next week (ICEX_MJ04),
+you will write tests that verify this schema behaves correctly under valid input,
+boundary conditions, and invalid input — at all three levels of the test taxonomy.
+The decisions you documented today in `docs/schema.md` are the behaviors you will
+be testing tomorrow.
