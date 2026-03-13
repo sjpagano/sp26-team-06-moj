@@ -75,3 +75,207 @@
   (ICEX_MJ03), your data moves out of a Python list and into a real database.
   Think about what your CI pipeline will need to know about the database
   before the tests can run against it.
+---
+# ICEX_MJ03: The Official Ledgers
+* **Date:** 2026-03-10
+* **Team Members Present:** `@sjpagano`, `@tiffyou`, `@pp31`, `@aidtison`
+* **Roles:**
+    * Repo Admin: `@patelprr`
+    * Process Lead: `@aidtison`
+    * Dev Lead: `@sjpagano`, `tiffyou`
+    * QA Sentinel: `@pp31`
+* **Summary of Work:** Defined User and Joke SQLAlchemy models, wired the App Factory
+  pattern with Flask-Migrate, initialized the database, and documented schema decisions
+  including deliberate data capture choices for v1.
+
+## Planted Problem
+* **What was the problem?**
+  Models imported db from app, and app imports models, so it was circular and never imported the database
+  To solve this we moved the db definition to a new python file called extensions.py, and imported db from there.
+
+## Forward Hook
+Your schema is the foundation every future ICEX builds on. Next week (ICEX_MJ04),
+you will write tests that verify this schema behaves correctly under valid input,
+boundary conditions, and invalid input — at all three levels of the test taxonomy.
+The decisions you documented today in `docs/schema.md` are the behaviors you will
+be testing tomorrow.
+---
+# ICEX_MJ04: Upgrading the Detector
+* **Date:** 2026-03-12
+* **Team Members Present:** `@sjpagano`, `@aidtison`, `@tiffyou`, `@pp31`
+* **Roles:**
+    * Repo Admin: `@pp31`
+    * Process Lead: `@sjpagano`
+    * Dev Lead: `@aidtison`
+    * QA Sentinel: `@tiffyou`
+* **Summary of Work:** Added a parallel flake8 linting CI job; wrote a
+  three-level test suite for POST /jokes using GIVEN/WHEN/THEN format;
+  ran pytest --cov and observed coverage output.
+
+## Coverage Output
+(.venv) PS C:\Users\13174\sp26-team-06-moj> pytest --cov=app --cov-report=term-missing tests/
+======================================================= test session starts ========================================================
+platform win32 -- Python 3.13.11, pytest-9.0.2, pluggy-1.6.0
+rootdir: C:\Users\13174\sp26-team-06-moj
+configfile: pytest.ini
+plugins: cov-7.0.0
+collected 7 items
+
+tests\test_db_init.py .                                                                                                       [ 14%]
+tests\test_jokes.py .FFFFF                                                                                                    [100%]
+
+============================================================= FAILURES =============================================================
+______________________________________________________ test_submit_joke_valid ______________________________________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_submit_joke_valid(client):
+        """
+        GIVEN a running MoJ application
+        WHEN a POST request is made to /jokes with valid non-empty text
+        THEN the response should be 201 Created
+         AND the response envelope should contain the submitted text under data.data
+         AND the response envelope should include the database ID of the created joke
+
+        Level: HAPPY PATH
+        """
+        response = client.post(
+            '/jokes',
+            json={'text': 'Why did the knight cross the road? To get to the other keep.'}
+        )
+        assert response.status_code == 201
+        data = response.get_json()
+        assert data['data']['text'] == 'Why did the knight cross the road? To get to the other keep.'
+>       assert isinstance(data['data'].get('id'), int)
+E       AssertionError: assert False
+E        +  where False = isinstance(None, int)
+E        +    where None = <built-in method get of dict object at 0x0000021D24304640>('id')
+E        +      where <built-in method get of dict object at 0x0000021D24304640> = {'text': 'Why did the knight cross the road? To get to the other keep.'}.get
+
+tests\test_jokes.py:51: AssertionError
+___________________________________________________ test_submit_joke_max_length ____________________________________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_submit_joke_max_length(client):
+        """
+        GIVEN a running MoJ application
+        WHEN a POST request is made to /jokes with text exactly 500 characters long
+        THEN the response should be 201 Created
+         AND the response envelope status should be 'created' (not 'ok')
+         AND the stored text should not be truncated
+
+        Level: EDGE CASE
+        """
+        max_text = 'A' * 500
+        response = client.post('/jokes', json={'text': max_text})
+        assert response.status_code == 201
+        data = response.get_json()
+>       assert data['status'] == 'created'
+E       AssertionError: assert 'ok' == 'created'
+E
+E         - created
+E         + ok
+
+tests\test_jokes.py:68: AssertionError
+___________________________________________________ test_submit_joke_empty_text ____________________________________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_submit_joke_empty_text(client):
+        """
+        GIVEN a running MoJ application
+        WHEN a POST request is made to /jokes with an empty string as the text field
+        THEN the response should be 400 Bad Request
+         AND the response envelope should have a top-level status of 'error'
+         AND the error body should include a VALIDATION_ERROR code
+
+        Level: ERROR CASE
+        """
+        response = client.post('/jokes', json={'text': ''})
+        assert response.status_code == 400
+        data = response.get_json()
+>       assert data.get('status') == 'error'
+E       assert None == 'error'
+E        +  where None = <built-in method get of dict object at 0x0000021D2445D780>('status')
+E        +    where <built-in method get of dict object at 0x0000021D2445D780> = {'error': {'code': 'VALIDATION_ERROR', 'message': "The 'text' field is required."}}.get
+
+tests\test_jokes.py:85: AssertionError
+_________________________________________________ test_submit_joke_over_max_length _________________________________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_submit_joke_over_max_length(client):
+        """
+        GIVEN an authenticated user
+        WHEN they POST to /jokes with text of 501 characters (one over the limit)
+        THEN the response should be 400 Bad Request
+         AND the response body should indicate the text field is too long
+
+        Level: EDGE CASE
+        """
+        over_text = 'A' * 501
+        response = client.post('/jokes', json={'text': over_text})
+>       assert response.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code
+
+tests\test_jokes.py:100: AssertionError
+_________________________________________________ test_submit_joke_whitespace_only _________________________________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_submit_joke_whitespace_only(client):
+        """
+        GIVEN an authenticated user
+        WHEN they POST to /jokes with text consisting entirely of whitespace
+        THEN the response should be 400 Bad Request
+         AND the response body should treat whitespace-only input as invalid
+
+        Level: EDGE CASE
+        """
+        response = client.post('/jokes', json={'text': '   '})
+>       assert response.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code
+
+tests\test_jokes.py:113: AssertionError
+========================================================== tests coverage ==========================================================
+_________________________________________ coverage: platform win32, python 3.13.11-final-0 _________________________________________
+
+Name                  Stmts   Miss  Cover   Missing
+---------------------------------------------------
+app\__init__.py          11      0   100%
+app\config.py             4      0   100%
+app\extensions.py         2      0   100%
+app\models.py            18      2    89%   13, 24
+app\routes\jokes.py      14      0   100%
+---------------------------------------------------
+TOTAL                    49      2    96%
+===================================================== short test summary info ======================================================
+FAILED tests/test_jokes.py::test_submit_joke_valid - AssertionError: assert False
+FAILED tests/test_jokes.py::test_submit_joke_max_length - AssertionError: assert 'ok' == 'created'
+FAILED tests/test_jokes.py::test_submit_joke_empty_text - assert None == 'error'
+FAILED tests/test_jokes.py::test_submit_joke_over_max_length - assert 201 == 400
+FAILED tests/test_jokes.py::test_submit_joke_whitespace_only - assert 201 == 400
+=================================================== 5 failed, 2 passed in 1.79s ====================================================
+C:\Users\13174\sp26-team-06-moj\.venv\Lib\site-packages\_pytest\unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000021D243A1300>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+(.venv) PS C:\Users\13174\sp26-team-06-moj>
+
+## Individual Extension Route Assignments
+| Team Member | Claimed Route / Function |
+|---|---|
+| `@sjpagano` | "User.__repr__" |
+| `@pp31` | "Joke.__repr__" |
+| `@aidtison` | "GET /jokes with data" |
+| `@tiffyou` | "create_app()" |
+| `@patelprr` | "GET /jokes (empty list)" |
+
+## Forward Hook
+Your test suite now specifies what POST /jokes should do — at every level.
+Next week (Cycle 1 Close), your team will assess the health of the full
+test suite across all routes. The gap between what you tested today and
+what the full app does is the gap you will document in the Test Health block.
+Start thinking now: which routes have no tests at all?
