@@ -8,7 +8,7 @@ def create_app(config=None):
     app = Flask(__name__)
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///moj.db'
 
-    if config:
+    if config and isinstance(config, dict):
         app.config.update(config)
 
     db.init_app(app)
