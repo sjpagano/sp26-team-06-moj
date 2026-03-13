@@ -267,10 +267,11 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ## Individual Extension Route Assignments
 | Team Member | Claimed Route / Function |
 |---|---|
-| `@sjpagano` | "ADD ROUTE HERE" |
-| `@pp31` | "ADD ROUTE HERE" |
-| `@aidtison` | "ADD ROUTE HERE" |
-| `@tiffyou` | "ADD ROUTE HERE" |
+| `@sjpagano` | "User.__repr__" |
+| `@pp31` | "Joke.__repr__" |
+| `@aidtison` | "GET /jokes with data" |
+| `@tiffyou` | "create_app()" |
+| `@patelprr` | "GET /jokes (empty list)" |
 
 ## Forward Hook
 Your test suite now specifies what POST /jokes should do — at every level.
