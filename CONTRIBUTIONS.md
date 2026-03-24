@@ -78,7 +78,7 @@
 ---
 # ICEX_MJ03: The Official Ledgers
 * **Date:** 2026-03-10
-* **Team Members Present:** `@sjpagano`, `@tiffyou`, `@pp31`, `@aidtison`
+* **Team Members Present:** `@sjpagano`, `@tiffyou`, `@pp31`, `@aidtison`, `@patelprr`
 * **Roles:**
     * Repo Admin: `@patelprr`
     * Process Lead: `@aidtison`
@@ -288,3 +288,22 @@ Start thinking now: which routes have no tests at all?
 &emsp;Cycle 1 delivered a functional Flask-based Ministry of Jokes application with a defined data model, working API endpoints, and a fully operational CI pipeline enforcing both testing and linting standards. The team established consistent development practices including structured pull requests, branch discipline, and behavioral testing. Moving into Cycle 2, the team is building on this stable foundation to expand features, improve data handling, and scale system capabilities.
 * **Complexity Horizon (one sentence):**  
 &emsp;The largest gap is evolving from a simple single-user MVP with basic joke submission into a scalable, multi-user system with authentication, moderation, and efficient data access patterns.
+
+# ICEX 5: Joke-Teller Licenses
+* **Date:** 2026-03-24
+* **Team Members Present:** @aidtison, @pp31, @patelprr, @tiffyou
+* **Roles:**
+    * Repo Admin: @tiffyou
+    * Process Lead: @patelprr
+    * Dev Lead: @pp31
+    * QA Sentinel: @aidtison
+* **Summary of Work:** [1-2 sentences on what was accomplished]
+
+### Planted Problem
+* **What was the bug?** [Describe the security issue in the admin route]
+* **How did the team identify it?** [Which test caught it? What was the symptom?]
+* **How was it resolved?** [What code change fixed it?]
+
+* **Forward Hook:** Next time, we meet the attacker. ICEX 6 applies STRIDE to the
+  endpoints you just built — every route you wrote today becomes an attack surface
+  to enumerate and harden.
