@@ -5,7 +5,7 @@ from app.models import db, User
 # ----------------------------
 # HAPPY PATH
 # ----------------------------
-def test_register_user_success(client, app):
+def test_register_new_user(client, app):
     """
     GIVEN a valid username and password
     WHEN a POST request is made to /register
