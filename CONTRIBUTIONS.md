@@ -1,4 +1,4 @@
-#### ICEX_MJ01: Founding the Ministry
+# ICEX_MJ01: Founding the Ministry
 * **Date:** 2026-03-03
 * **Team Members Present:** `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
 * **Roles:**
@@ -99,6 +99,7 @@ you will write tests that verify this schema behaves correctly under valid input
 boundary conditions, and invalid input — at all three levels of the test taxonomy.
 The decisions you documented today in `docs/schema.md` are the behaviors you will
 be testing tomorrow.
+
 ---
 # ICEX_MJ04: Upgrading the Detector
 * **Date:** 2026-03-12
@@ -279,3 +280,11 @@ Next week (Cycle 1 Close), your team will assess the health of the full
 test suite across all routes. The gap between what you tested today and
 what the full app does is the gap you will document in the Test Health block.
 Start thinking now: which routes have no tests at all?
+
+# Cycle 1 Close — moj-c1-v1.0
+* **Date:** 2026-03-24
+* **Team Members:** `@aidtison` (Aidan), `@pp31` (Pratik), `@tiffyou` (Tiffany), `@sjpagano` (Sam), `@patelprr (Prakruti)`
+* **Summary:**  
+&emsp;Cycle 1 delivered a functional Flask-based Ministry of Jokes application with a defined data model, working API endpoints, and a fully operational CI pipeline enforcing both testing and linting standards. The team established consistent development practices including structured pull requests, branch discipline, and behavioral testing. Moving into Cycle 2, the team is building on this stable foundation to expand features, improve data handling, and scale system capabilities.
+* **Complexity Horizon (one sentence):**  
+&emsp;The largest gap is evolving from a simple single-user MVP with basic joke submission into a scalable, multi-user system with authentication, moderation, and efficient data access patterns.
