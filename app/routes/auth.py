@@ -26,9 +26,9 @@ def register():
     db.session.commit()
 
     return jsonify({
-        'message': f'User {username} registered',
-        'role': user.role
-    }), 201
+    'username': user.username,
+    'role': user.role
+}), 201
 
 
 @auth_bp.route('/login', methods=['POST'])
