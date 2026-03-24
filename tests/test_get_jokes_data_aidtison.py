@@ -1,5 +1,6 @@
-from app.models import Joke
-from app.extensions import db
+# Possible use for later
+# from app.models import Joke
+# from app.extensions import db
 
 
 def test_get_jokes_returns_posted_joke(client):
