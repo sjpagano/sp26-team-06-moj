@@ -78,7 +78,7 @@
 ---
 # ICEX_MJ03: The Official Ledgers
 * **Date:** 2026-03-10
-* **Team Members Present:** `@sjpagano`, `@tiffyou`, `@pp31`, `@aidtison`
+* **Team Members Present:** `@sjpagano`, `@tiffyou`, `@pp31`, `@aidtison`, `@patelprr`
 * **Roles:**
     * Repo Admin: `@patelprr`
     * Process Lead: `@aidtison`
@@ -286,5 +286,26 @@ Start thinking now: which routes have no tests at all?
 * **Team Members:** `@aidtison` (Aidan), `@pp31` (Pratik), `@tiffyou` (Tiffany), `@sjpagano` (Sam), `@patelprr (Prakruti)`
 * **Summary:**  
 &emsp;Cycle 1 delivered a functional Flask-based Ministry of Jokes application with a defined data model, working API endpoints, and a fully operational CI pipeline enforcing both testing and linting standards. The team established consistent development practices including structured pull requests, branch discipline, and behavioral testing. Moving into Cycle 2, the team is building on this stable foundation to expand features, improve data handling, and scale system capabilities.
-* **Complexity Horizon (one sentence):**  
+* **Complexity Horizon (one sentence):** 
 &emsp;The largest gap is evolving from a simple single-user MVP with basic joke submission into a scalable, multi-user system with authentication, moderation, and efficient data access patterns.
+
+# ICEX 5: Joke-Teller Licenses
+* **Date:** 2026-03-24
+* **Team Members Present:** @aidtison, @pp31, @patelprr, @tiffyou
+* **Roles:**
+    * Repo Admin: @tiffyou
+    * Process Lead: @patelprr
+    * Dev Lead: @pp31
+    * QA Sentinel: @aidtison
+* **Summary of Work:** Implemented user authentication and authorization in MoJ using Flask-Login, including registration, login/logout, and role-based access control for protected routes. We also added tests to validate correct behavior for authenticated, unauthorized, and edge-case scenarios, ensuring the system follows proper security principles.
+
+### Planted Problem
+* **What was the bug?** The `/admin/users` route in `app/routes/auth.py` was missing the `@login_required` decorator. This allowed unauthenticated users (users without a valid session) to access the route. Flask-Login treated such users as anonymous, and the route directly checked `current_user.role`, resulting in incorrect authorization behavior.
+
+* **How did the team identify it?** The test `test_admin_route_without_login_unauthorized` exposed the issue. It expected a 401 Unauthorized response when accessing `/admin/users` without logging in, but instead received a 403 Forbidden response. This indicated that authentication was not being enforced before checking user roles.
+
+* **How was it resolved?** We added the `@login_required` decorator to the route so that Flask-Login first verifies whether the user is authenticated. If not, it automatically returns a 401 Unauthorized response. After authentication, the route correctly checks the user's role and returns 403 Forbidden for non-admin users. This ensures proper enforcement of authentication before authorization and aligns with the Fail-Safe Default and Complete Mediation security principles.
+
+* **Forward Hook:** Next time, we meet the attacker. ICEX 6 applies STRIDE to the
+  endpoints you just built — every route you wrote today becomes an attack surface
+  to enumerate and harden.
