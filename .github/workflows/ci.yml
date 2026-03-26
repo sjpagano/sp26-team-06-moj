@@ -39,3 +39,12 @@ jobs:
         run: pip install flake8
       - name: Run flake8
         run: flake8 . --max-line-length=88 --exclude=migrations/,.venv/
+
+  security:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pip-audit
+        run: pip install pip-audit
+      - name: Run pip-audit
+        run: pip-audit || true
