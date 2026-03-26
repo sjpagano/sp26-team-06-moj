@@ -28,7 +28,7 @@ def register():
     return jsonify({
         'username': user.username,
         'role': user.role
-}), 201
+    }), 201
 
 
 @auth_bp.route('/login', methods=['POST'])
