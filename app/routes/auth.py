@@ -4,7 +4,6 @@ from flask_login import (
 )
 
 from app.models import db, User
-from app.models import User
 
 auth_bp = Blueprint('auth', __name__)
 
