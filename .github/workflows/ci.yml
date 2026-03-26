@@ -68,7 +68,7 @@ jobs:
 
       - name: Verify Python
         run: |
-          which python
+          where python
           python --version
           python -m pip --version
 
