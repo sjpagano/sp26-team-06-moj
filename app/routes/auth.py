@@ -33,7 +33,6 @@ def register():
 @auth_bp.route('/login', methods=['POST'])
 def login():
     data = request.get_json()
-    
     if not data or 'username' not in data or 'password' not in data:
         return jsonify({'error': 'Invalid request'}), 400
 
