@@ -53,6 +53,21 @@ def test_register_duplicate_username(client):
 
 
 # ----------------------------
+# EDGE CASE (LOGIN VALIDATION)
+# ----------------------------
+def test_login_missing_fields(client):
+    """
+    GIVEN a login request missing required fields
+    WHEN POST /login is called
+    THEN the response returns 400
+
+    Level: EDGE CASE
+    """
+    response = client.post('/login', json={"password": "test"})
+    assert response.status_code == 400
+
+
+# ----------------------------
 # ERROR CASE (NON-ADMIN USER)
 # ----------------------------
 def test_admin_route_as_joke_teller_forbidden(authenticated_client):
