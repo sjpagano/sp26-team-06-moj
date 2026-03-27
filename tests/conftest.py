@@ -2,6 +2,7 @@ import pytest
 from app import create_app
 from app.models import db as _db, User
 
+
 @pytest.fixture
 def app():
     app = create_app()
@@ -11,9 +12,11 @@ def app():
         yield app
         _db.drop_all()
 
+
 @pytest.fixture
 def client(app):
     return app.test_client()
+
 
 @pytest.fixture
 def authenticated_client(client, app):

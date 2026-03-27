@@ -309,3 +309,38 @@ Start thinking now: which routes have no tests at all?
 * **Forward Hook:** Next time, we meet the attacker. ICEX 6 applies STRIDE to the
   endpoints you just built — every route you wrote today becomes an attack surface
   to enumerate and harden.
+
+# ICEX 6: Forging Unforgeable Licenses
+* **Date:** 2026-03-26
+* **Team Members Present:** `@sjpagano`, `@pp31`, `@tiffyou`, `@aidtison`
+* **Roles:**
+    * Repo Admin: `@pp31`
+    * Process Lead: `@sjpagano`
+    * Dev Lead: `@tiffyou`
+    * QA Sentinel: `@aidtison`
+* **Summary of Work:** [1-2 sentences on what was accomplished]
+Added supply chain security scanning to the CI using things like pip audit, and used STRIDE threat modeling to POST /login and implemented a fix.
+
+### Planted Problem
+* **What was the bug?** [Describe the CI configuration issue]
+We never installed our projects python dependencies:pip install -r requirements.txt before we ran pip- audit. Since it wasnt installed pip-audit scans only a empty environment so it was green.
+
+* **How did the team identify it?** [What comparison or observation revealed it?]
+We noticed that when we ran pip-audit locally it found some vulnerabilities in our dependencies. But the CI security job was coming back clean with nothing. That mismatch made it obvious the CI wasn’t actually checking our project’s packages.
+
+* **How was it resolved?** [What change to the YAML fixed it?]
+we had to add these lines :
+
+name: Set up Python
+uses: actions/setup-python@v4
+with:
+python-version: '3.x'
+name: Install dependencies
+run: pip install -r requirements.txt
+all before pip audit
+
+
+* **Forward Hook:** Next time, MoJ gets an opinion system. ICEX 7 adds three-axis
+  attributed ratings — funniness, appropriateness, and originality. Every threat in
+  your STRIDE table applies to the rating endpoints too. The security issues you
+  opened today are the backlog you carry into feature development.

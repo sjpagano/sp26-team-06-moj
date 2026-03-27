@@ -1,5 +1,4 @@
-import pytest
-from app.models import db, User
+from app.models import User
 
 
 # ----------------------------
@@ -51,6 +50,21 @@ def test_register_duplicate_username(client):
     assert response.status_code == 409
     data = response.get_json()
     assert 'error' in data
+
+
+# ----------------------------
+# EDGE CASE (LOGIN VALIDATION)
+# ----------------------------
+def test_login_missing_fields(client):
+    """
+    GIVEN a login request missing required fields
+    WHEN POST /login is called
+    THEN the response returns 400
+
+    Level: EDGE CASE
+    """
+    response = client.post('/login', json={"password": "test"})
+    assert response.status_code == 400
 
 
 # ----------------------------
