@@ -33,6 +33,13 @@ def register():
 @auth_bp.route('/login', methods=['POST'])
 def login():
     data = request.get_json()
+    
+    if not data or 'username' not in data or 'password' not in data:
+        return jsonify({'error': 'Invalid request'}), 400
+
+    if not isinstance(data['username'], str) or not isinstance(data['password'], str):
+        return jsonify({'error': 'Invalid request'}), 400
+
     user = User.query.filter_by(username=data.get('username')).first()
 
     if user is None or not user.check_password(data.get('password', '')):
