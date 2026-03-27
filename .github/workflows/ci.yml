@@ -79,8 +79,7 @@ jobs:
 
       - name: Verify Python
         run: |
-          which python
-          python --version
+          python -c "import sys; print(sys.executable); print(sys.version)"
           python -m pip --version
 
       - name: Upgrade pip
