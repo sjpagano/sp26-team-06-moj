@@ -3,7 +3,7 @@
 ## Finding
 - **Bandit ID:** B105
 - **Severity / Confidence:** Low/Medium
-- **File and Line:** appl/__init__.py:16:15
+- **File and Line:** app/__init__.py:16:15
 - **What bandit detected:** A hardcoded secret key (`SECRET_KEY`) is embedded directly in the source code.
 
 ## OWASP Traceability
