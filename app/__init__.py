@@ -3,6 +3,7 @@ from flask_login import LoginManager
 from flask_migrate import Migrate
 
 from .extensions import db
+from .models.ratings import Rating
 
 login_manager = LoginManager()
 login_manager.unauthorized_handler(
@@ -22,11 +23,14 @@ def create_app(config=None):
     login_manager.init_app(app)
     Migrate(app, db)
 
-    from app.routes.jokes import jokes_bp
+    from .routes.jokes import jokes_bp
     app.register_blueprint(jokes_bp)
 
-    from app.routes.auth import auth_bp
+    from .routes.auth import auth_bp
     app.register_blueprint(auth_bp)
+
+    from .routes.ratings import ratings_bp
+    app.register_blueprint(ratings_bp)
 
     return app
 
@@ -35,5 +39,5 @@ def create_app(config=None):
 def load_user(user_id):
     """Called on every request with a valid session cookie.
     Returns the User object, or None if the session is invalid."""
-    from app.models import User
+    from .models import User
     return User.query.get(int(user_id))
