@@ -6,8 +6,7 @@ from app.models import db as _db, User
 
 @pytest.fixture
 def app():
-    app = create_app()
-    app.config['TESTING'] = True
+    app = create_app(TestConfig)
     with app.app_context():
         _db.create_all()
         yield app
