@@ -1,8 +1,8 @@
 from flask import Blueprint, request, jsonify
 from flask_login import login_required, current_user
 from app import db
-from models.rating import Rating
-from models.joke import Joke
+from app.models.rating import Rating
+from app.models.joke import Joke
 
 ratings_bp = Blueprint('ratings', __name__)
 
@@ -10,33 +10,150 @@ ratings_bp = Blueprint('ratings', __name__)
 @ratings_bp.route('/jokes/<int:joke_id>/ratings', methods=['POST'])
 @login_required
 def create_rating(joke_id):
-    """Create a new rating for a joke. Non-idempotent — use PUT to update."""
-    # TODO: Implement
-    #   1. Verify the joke exists (404 if not)
-    #   2. Validate all three axes are present and integers 1-5 (400 if not)
-    #   3. Check for duplicate rating by this user on this joke (409 if exists)
-    #   4. Create and save the Rating
-    #   5. Return 201 with the rating data
-    pass
+    data = request.get_json()
+
+    joke = Joke.query.get(joke_id)
+    if not joke:
+        return jsonify({
+            "error": {
+                "code": "NOT_FOUND",
+                "message": "Joke not found"
+            }
+        }), 404
+
+    required = ["funniness", "appropriateness", "originality"]
+    if not data or not all(field in data for field in required):
+        return jsonify({
+            "error": {
+                "code": "VALIDATION_ERROR",
+                "message": "All rating fields are required"
+            }
+        }), 400
+
+    for field in required:
+        value = data[field]
+        if not isinstance(value, int) or value < 1 or value > 5:
+            return jsonify({
+                "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "Each axis must be an integer between 1 and 5."
+                }
+            }), 400
+
+    existing = Rating.query.filter_by(
+        user_id=current_user.id,
+        joke_id=joke_id
+    ).first()
+
+    if existing:
+        return jsonify({
+            "error": {
+                "code": "DUPLICATE_RATING",
+                "message": "You have already rated this joke. Use PUT to update."
+            }
+        }), 409
+
+    rating = Rating(
+        user_id=current_user.id,
+        joke_id=joke_id,
+        funniness=data["funniness"],
+        appropriateness=data["appropriateness"],
+        originality=data["originality"]
+    )
+
+    db.session.add(rating)
+    db.session.commit()
+
+    return jsonify({
+        "data": {
+            "id": rating.id,
+            "joke_id": rating.joke_id,
+            "funniness": rating.funniness,
+            "appropriateness": rating.appropriateness,
+            "originality": rating.originality
+        },
+        "status": "ok"
+    }), 201
 
 
 @ratings_bp.route('/jokes/<int:joke_id>/ratings/me', methods=['GET'])
 @login_required
 def get_my_rating(joke_id):
-    """Get the current user's rating for a joke."""
-    # TODO: Implement
-    #   1. Query for rating by current_user.id and joke_id
-    #   2. Return 200 with rating data, or 404 if no rating exists
-    pass
+    rating = Rating.query.filter_by(
+        user_id=current_user.id,
+        joke_id=joke_id
+    ).first()
+
+    if not rating:
+        return jsonify({
+            "error": {
+                "code": "NOT_FOUND",
+                "message": "Rating not found"
+            }
+        }), 404
+
+    return jsonify({
+        "data": {
+            "id": rating.id,
+            "joke_id": rating.joke_id,
+            "funniness": rating.funniness,
+            "appropriateness": rating.appropriateness,
+            "originality": rating.originality
+        },
+        "status": "ok"
+    }), 200
 
 
 @ratings_bp.route('/jokes/<int:joke_id>/ratings/me', methods=['PUT'])
 @login_required
 def update_my_rating(joke_id):
-    """Update the current user's rating. Idempotent — safe to retry."""
-    # TODO: Implement
-    #   1. Find existing rating (404 if none)
-    #   2. Validate new scores (same rules as POST)
-    #   3. Update the fields and commit
-    #   4. Return 200 with updated rating data
-    pass
+    data = request.get_json()
+
+    rating = Rating.query.filter_by(
+        user_id=current_user.id,
+        joke_id=joke_id
+    ).first()
+
+    if not rating:
+        return jsonify({
+            "error": {
+                "code": "NOT_FOUND",
+                "message": "Rating not found"
+            }
+        }), 404
+
+    required = ["funniness", "appropriateness", "originality"]
+    if not data or not all(field in data for field in required):
+        return jsonify({
+            "error": {
+                "code": "VALIDATION_ERROR",
+                "message": "All rating fields are required"
+            }
+        }), 400
+
+    for field in required:
+        value = data[field]
+        if not isinstance(value, int) or value < 1 or value > 5:
+            return jsonify({
+                "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "Each axis must be an integer between 1 and 5."
+                }
+            }), 400
+
+    rating.funniness = data["funniness"]
+    rating.appropriateness = data["appropriateness"]
+    rating.originality = data["originality"]
+
+    db.session.commit()
+
+    return jsonify({
+        "data": {
+            "id": rating.id,
+            "joke_id": rating.joke_id,
+            "funniness": rating.funniness,
+            "appropriateness": rating.appropriateness,
+            "originality": rating.originality
+        },
+        "status": "ok"
+    }), 200
