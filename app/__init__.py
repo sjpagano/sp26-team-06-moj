@@ -17,6 +17,8 @@ def create_app(config=None):
 
     if config and isinstance(config, dict):
         app.config.update(config)
+    elif config:
+        app.config.from_object(config)
 
     db.init_app(app)
     login_manager.init_app(app)
