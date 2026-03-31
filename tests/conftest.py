@@ -31,3 +31,15 @@ def authenticated_client(client, app):
             'password': 'testpass'
         })
     return client
+
+@pytest.fixture
+def auth_headers():
+    return {"Authorization": "Bearer FAKE_TOKEN"}
+
+
+@pytest.fixture
+def sample_joke(app):
+    joke = Joke(text="Why did the chicken cross the road?")
+    _db.session.add(joke)
+    _db.session.commit()
+    return joke
