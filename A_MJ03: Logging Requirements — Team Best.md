@@ -44,12 +44,12 @@ is exhausted or the database file is locked, all write operations fail
 silently. Logging connection health on each request cycle surfaces this
 before users see 500 errors on POST /jokes or POST /register.
 
-#### 2. Request Lifecycle — Response Time
+#### 2. Request Lifecycle - Response Time
 **Fields:** `timestamp`, `request_id`, `endpoint`, `method`, `status_code`, `duration_ms`, `user_id`  
 **Level:** INFO (under threshold), WARNING (over threshold)  
 **Why:** Tracks how long each request takes end to end. If POST /jokes
 starts averaging 800ms after a schema change, this log catches the
-regression before users notice. Threshold should be configurable —
+regression before users notice. Threshold should be configurable -
 suggest 500ms for MVP.
 
 #### 3. Config Override Applied
@@ -151,24 +151,24 @@ protection standards are met.
 
 | #  | Event                             | Fields                                                                  | Log Level                                           | Dimension(s)                | Priority |
 | -- | --------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------- | --------------------------- | -------- |
-| 1  | Failed login attempt              | `timestamp`, `username_attempted`, `source_ip`, `failure_reason`        | WARNING — indicates potential misuse or user error  | Regulatory, Support         | High     |
-| 2  | Successful login                  | `timestamp`, `user_id`, `source_ip`, `session_id`                       | INFO — normal user activity tracking                | Client, Regulatory          | High     |
-| 3  | User logout / session end         | `timestamp`, `user_id`, `session_id`, `reason`                          | INFO — session lifecycle tracking                   | Client, Support             | Medium   |
-| 4  | Joke submission                   | `timestamp`, `user_id`, `joke_id`, `submission_status`                  | INFO — confirms user action completed               | Client                      | High     |
-| 5  | Joke deletion                     | `timestamp`, `user_id`, `joke_id`, `deletion_reason`                    | INFO — maintains accountability for removed content | Client, Regulatory          | Medium   |
-| 6  | Joke rating action                | `timestamp`, `user_id`, `joke_id`, `rating_value`                       | INFO — tracks user interaction                      | Client                      | Low      |
-| 7  | Permission denied action          | `timestamp`, `user_id`, `attempted_action`, `resource`, `reason`        | WARNING — indicates unauthorized attempt            | Client, Regulatory, Support | High     |
-| 8  | Profile update                    | `timestamp`, `user_id`, `fields_changed`, `change_status`               | INFO — tracks account changes                       | Client, Support             | Medium   |
-| 9  | API request received              | `timestamp`, `request_id`, `endpoint`, `method`, `user_id`, `source_ip` | INFO — baseline request tracking                    | Operational                 | High     |
-| 10 | Request lifecycle (response time) | `timestamp`, `request_id`, `endpoint`, `duration_ms`, `status_code`     | INFO/WARNING — performance monitoring               | Operational                 | High     |
-| 11 | Unhandled exception               | `timestamp`, `request_id`, `endpoint`, `exception_type`, `stack_trace`  | ERROR — system failure requiring attention          | Operational                 | High     |
-| 12 | Database write failure            | `timestamp`, `request_id`, `operation`, `model_name`, `error_message`   | ERROR — critical persistence issue                  | Operational                 | High     |
-| 13 | Validation failure                | `timestamp`, `request_id`, `endpoint`, `field_name`, `reason`           | INFO — expected client-side error                   | Operational                 | Medium   |
-| 14 | Database connection health check  | `timestamp`, `connection_status`, `latency_ms`, `active_connections`    | INFO/WARNING — system health monitoring             | Operational                 | High     |
-| 15 | Migration applied                 | `timestamp`, `migration_id`, `status`, `duration_ms`                    | INFO — deployment tracking                          | Operational                 | Medium   |
-| 16 | Account creation                  | `timestamp`, `user_id`, `source_ip`, `registration_method`              | INFO — audit and support tracking                   | Support, Regulatory         | High     |
-| 17 | Password reset request            | `timestamp`, `user_id`, `source_ip`, `method`, `result`                 | INFO — account recovery tracking                    | Support                     | Medium   |
-| 18 | Failed API request                | `timestamp`, `endpoint`, `user_id`, `error_message`                     | ERROR — user-facing failure                         | Support, Operational        | High     |
+| 1  | Failed login attempt              | `timestamp`, `username_attempted`, `source_ip`, `failure_reason`        | WARNING - indicates potential misuse or user error  | Regulatory, Support         | High     |
+| 2  | Successful login                  | `timestamp`, `user_id`, `source_ip`, `session_id`                       | INFO - normal user activity tracking                | Client, Regulatory          | High     |
+| 3  | User logout / session end         | `timestamp`, `user_id`, `session_id`, `reason`                          | INFO - session lifecycle tracking                   | Client, Support             | Medium   |
+| 4  | Joke submission                   | `timestamp`, `user_id`, `joke_id`, `submission_status`                  | INFO - confirms user action completed               | Client                      | High     |
+| 5  | Joke deletion                     | `timestamp`, `user_id`, `joke_id`, `deletion_reason`                    | INFO - maintains accountability for removed content | Client, Regulatory          | Medium   |
+| 6  | Joke rating action                | `timestamp`, `user_id`, `joke_id`, `rating_value`                       | INFO - tracks user interaction                      | Client                      | Low      |
+| 7  | Permission denied action          | `timestamp`, `user_id`, `attempted_action`, `resource`, `reason`        | WARNING - indicates unauthorized attempt            | Client, Regulatory, Support | High     |
+| 8  | Profile update                    | `timestamp`, `user_id`, `fields_changed`, `change_status`               | INFO - tracks account changes                       | Client, Support             | Medium   |
+| 9  | API request received              | `timestamp`, `request_id`, `endpoint`, `method`, `user_id`, `source_ip` | INFO - baseline request tracking                    | Operational                 | High     |
+| 10 | Request lifecycle (response time) | `timestamp`, `request_id`, `endpoint`, `duration_ms`, `status_code`     | INFO/WARNING - performance monitoring               | Operational                 | High     |
+| 11 | Unhandled exception               | `timestamp`, `request_id`, `endpoint`, `exception_type`, `stack_trace`  | ERROR - system failure requiring attention          | Operational                 | High     |
+| 12 | Database write failure            | `timestamp`, `request_id`, `operation`, `model_name`, `error_message`   | ERROR - critical persistence issue                  | Operational                 | High     |
+| 13 | Validation failure                | `timestamp`, `request_id`, `endpoint`, `field_name`, `reason`           | INFO - expected client-side error                   | Operational                 | Medium   |
+| 14 | Database connection health check  | `timestamp`, `connection_status`, `latency_ms`, `active_connections`    | INFO/WARNING - system health monitoring             | Operational                 | High     |
+| 15 | Migration applied                 | `timestamp`, `migration_id`, `status`, `duration_ms`                    | INFO - deployment tracking                          | Operational                 | Medium   |
+| 16 | Account creation                  | `timestamp`, `user_id`, `source_ip`, `registration_method`              | INFO - audit and support tracking                   | Support, Regulatory         | High     |
+| 17 | Password reset request            | `timestamp`, `user_id`, `source_ip`, `method`, `result`                 | INFO - account recovery tracking                    | Support                     | Medium   |
+| 18 | Failed API request                | `timestamp`, `endpoint`, `user_id`, `error_message`                     | ERROR - user-facing failure                         | Support, Operational        | High     |
 
 -----
 
