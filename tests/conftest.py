@@ -1,5 +1,6 @@
 import pytest
 from app import create_app
+from app.config import TestConfig
 from app.models import db as _db, User
 
 
