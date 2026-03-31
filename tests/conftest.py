@@ -35,8 +35,6 @@ def authenticated_client(client, app):
     return client
 
 
-
-
 @pytest.fixture
 def auth_headers():
     return {"Authorization": "Bearer FAKE_TOKEN"}
