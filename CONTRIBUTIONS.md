@@ -371,5 +371,5 @@ the API layer before database insertion.
 A user could deny submitting a rating. This is addressed by associating each rating with a logged-in user (`user_id`)
 and requiring authentication for all rating endpoints.
 
-* **Evidence & Reflection:** The POST endpoint is non-idempotent and the PUT endpoint is idempotent.
-* In one sentence: what would break in MoJ's user experience if both were non-idempotent (both POST)?
+* **Evidence & Reflection:** The POST endpoint is non-idempotent and the PUT endpoint is idempotent. In one sentence: what would break in MoJ's user experience if both were non-idempotent (both POST)?  
+The POST endpoint is non-idempotent and the PUT endpoint is idempotent, if both were non-idempotent, duplicate ratings would occur from repeated requests.
