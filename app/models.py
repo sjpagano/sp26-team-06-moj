@@ -5,11 +5,10 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from .extensions import db
 
-from datetime import datetime
-
 
 class User(UserMixin, db.Model):
     __tablename__ = 'user'
+
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     password_hash = db.Column(db.String(256), nullable=False)
@@ -28,13 +27,18 @@ class User(UserMixin, db.Model):
 
 class Joke(db.Model):
     __tablename__ = 'joke'
+
     id = db.Column(db.Integer, primary_key=True)
     text = db.Column(db.String(500), nullable=False)
     submitted_by = db.Column(
-        db.Integer, db.ForeignKey('user.id'), nullable=True
+        db.Integer,
+        db.ForeignKey('user.id'),
+        nullable=True
     )
     created_at = db.Column(
-        db.DateTime, nullable=False, default=datetime.utcnow
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
     )
 
     def __repr__(self):
