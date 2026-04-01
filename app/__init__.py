@@ -3,7 +3,6 @@ from flask_login import LoginManager
 from flask_migrate import Migrate
 
 from .extensions import db
-from .models.ratings import Rating
 
 login_manager = LoginManager()
 login_manager.unauthorized_handler(
