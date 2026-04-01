@@ -1,5 +1,6 @@
 from flask import Blueprint, request, jsonify
 from flask_login import login_required, current_user
+
 from app.models import db, Rating, Joke
 
 ratings_bp = Blueprint('ratings', __name__)
@@ -142,7 +143,6 @@ def update_my_rating(joke_id):
     rating.funniness = data["funniness"]
     rating.appropriateness = data["appropriateness"]
     rating.originality = data["originality"]
-
     db.session.commit()
 
     return jsonify({
