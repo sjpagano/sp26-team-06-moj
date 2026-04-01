@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
 from flask_login import login_required, current_user
 from app import db
-from app.models.rating import Rating
+from app.models.ratings import Rating
 from app.models.joke import Joke
 
 ratings_bp = Blueprint('ratings', __name__)
