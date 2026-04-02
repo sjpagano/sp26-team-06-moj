@@ -15,9 +15,16 @@ class JSONFormatter(logging.Formatter):
             "logger": record.name,
             "message": record.getMessage(),
         }
-        for field in self.EXTRA_FIELDS:
-            if hasattr(record, field):
-                log_entry[field] = getattr(record, field)
+        for key, value in record.__dict__.items():
+            
+        if key not in (
+            "msg", "args", "levelname", "name", "levelno",
+            "pathname", "filename", "module", "exc_info",
+            "exc_text", "stack_info", "lineno", "funcName",
+            "created", "msecs", "relativeCreated", "thread",
+            "threadName", "processName", "process"
+        ):
+        log_entry[key] = value
 
         return json.dumps(log_entry)
 
