@@ -344,3 +344,45 @@ all before pip audit
   attributed ratings — funniness, appropriateness, and originality. Every threat in
   your STRIDE table applies to the rating endpoints too. The security issues you
   opened today are the backlog you carry into feature development.
+
+
+  # ICEX 8: The Minutes of the Ministry
+* **Date:** 2026-04-02
+* **Team Members Present:** ``@aidtison` (Aidan), `@pp31` (Pratik), `@tiffyou` (Tiffany), `@sjpagano` (Sam), `@patelprr (Prakruti)
+* **Roles:**
+    * Repo Admin: `@pp31`
+    * Process Lead: `@tiffyou`
+    * Dev Lead: `@aidtison`, sjpagano
+    * QA Sentinel: `@patelprr`
+* **Summary of Work:**  Set up branch and logging configuration, prepared CONTRIBUTIONS.md with W10 Team Best events, categorized events into Auth, Content, Interaction, and Error.
+
+
+### Planted Problem
+* **What was the bug?** [Describe the JSONFormatter limitation]
+* **What was the consequence?** [Which fields were silently dropped from log output?]
+* **How was it resolved?** [What change to the formatter fixed it?]
+
+### Spec → Implementation Map
+| Team Best Event | Category | Implemented? | Notes |
+|-----------------|----------|-------------|-------|
+| [event from W10] | Auth / Content / Interaction / Error | ✅ / ⏳ Deferred / ➕ Discovered | [brief note] |
+
+| Successful login | Authentication |  Deferred | To implement as `login_success` in auth route |
+| Failed login attempt | Authentication |  Deferred | To implement as `login_failure` in auth route |
+| Joke submission | Content |  Deferred | To implement as `joke_created` in jokes route |
+| Joke deletion | Content |  Deferred | Optional for Phase 2, currently deferred |
+| Joke rating action | Interaction |  Deferred | To implement as `rating_created` in ratings route |
+| Permission denied action | Error |  Deferred | To implement as `login_failure` or validation failure |
+| API request received | Operational |  Deferred | Optional for Phase 2 |
+| Request lifecycle (response time) | Operational |  Deferred | Optional for Phase 2 |
+| Unhandled exception | Error |  Deferred | Optional for Phase 2 |
+| Database write failure | Error |  Deferred | Optional for Phase 2 |
+| Validation failure | Error |  Deferred | Optional for Phase 2 |
+| Database connection health check | Operational |  Deferred | Optional for Phase 2 |
+| Migration applied | Operational |  Deferred | Optional for Phase 2 |
+| Account creation | Authentication |  Deferred | Optional for Phase 2 |
+| Password reset request | Support |  Deferred | Optional for Phase 2 |
+| Failed API request | Error |  Deferred | Optional for Phase 2 |
+
+
+* **Evidence & Reflection:** Your JSONFormatter now emits structured JSON for every significant event. In one sentence: if MoJ were operating in production and a user claimed "I never submitted that joke," which specific log fields would you use to prove or disprove the claim?
