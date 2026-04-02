@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, current_app
 from flask_login import (
     current_user, login_required, login_user, logout_user
 )
@@ -34,17 +34,61 @@ def register():
 def login():
     data = request.get_json()
     if not data or 'username' not in data or 'password' not in data:
+        current_app.logger.warning(
+            "Login failed",
+            extra={
+                "event": "login_failure",
+                "who": data.get("username") if data else None,
+                "what": "login",
+                "where": "POST /login",
+                "result": "invalid_request",
+                "status_code": 400
+            }
+        )
         return jsonify({'error': 'Invalid request'}), 400
 
     if not isinstance(data['username'], str) or not isinstance(data['password'], str):
+        current_app.logger.warning(
+            "Login failed",
+            extra={
+                "event": "login_failure",
+                "who": data.get("username"),
+                "what": "login",
+                "where": "POST /login",
+                "result": "invalid_request",
+                "status_code": 400
+            }
+        )
         return jsonify({'error': 'Invalid request'}), 400
 
     user = User.query.filter_by(username=data.get('username')).first()
 
     if user is None or not user.check_password(data.get('password', '')):
+        current_app.logger.warning(
+            "Login failed",
+            extra={
+                "event": "login_failure",
+                "who": data.get("username"),
+                "what": "login",
+                "where": "POST /login",
+                "result": "invalid_credentials",
+                "status_code": 401
+            }
+        )
         return jsonify({'error': 'Invalid credentials'}), 401
 
     login_user(user)
+    current_app.logger.info(
+        "Login successful",
+        extra={
+            "event": "login_success",
+            "who": user.id,
+            "what": "login",
+            "where": "POST /login",
+            "result": "success",
+            "status_code": 200
+        }
+    )
     return jsonify({'message': f'Welcome, {user.username}'}), 200
 
 
