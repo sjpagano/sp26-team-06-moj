@@ -4,6 +4,8 @@ from flask_migrate import Migrate
 
 from .extensions import db
 
+from logging_config import configure_logging
+
 login_manager = LoginManager()
 login_manager.unauthorized_handler(
     lambda: (jsonify({'error': 'Unauthorized'}), 401)
@@ -21,6 +23,7 @@ def create_app(config=None):
         app.config.from_object(config)
 
     db.init_app(app)
+    configure_logging(app)
     login_manager.init_app(app)
     Migrate(app, db)
 
