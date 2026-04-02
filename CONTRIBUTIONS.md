@@ -387,7 +387,6 @@ all before pip audit
 
 
 * **Evidence & Reflection:** Your JSONFormatter now emits structured JSON for every significant event. In one sentence: if MoJ were operating in production and a user claimed "I never submitted that joke," which specific log fields would you use to prove or disprove the claim?
-* After Phase 2 auditing, the JSONFormatter now emits structured JSON for all critical events. In production, if a user claimed “I never submitted that joke,” the log fields `timestamp`, `user_id`, `joke_id`, `submission_status`, and `endpoint` would provide verifiable proof of whether the action occurred.  
-
-This work demonstrates that logging now supports multiple dimensions—client accountability, operational monitoring, support troubleshooting, and regulatory compliance—while minimizing sensitive data exposure. Shared events like login attempts, joke submissions, and permission denied actions provide a complete audit trail and address potential STRIDE  threats.  
+* After Phase 2 auditing, the JSONFormatter now emits structured JSON for all critical events. In production, if a user claimed “I never submitted that joke,” the log fields `timestamp`, `user_id`, `joke_id`, `submission_status`, and `endpoint` would provide verifiable proof of whether the action occurred.
+* This work demonstrates that logging now supports multiple dimensions—client accountability, operational monitoring, support troubleshooting, and regulatory compliance while minimizing sensitive data exposure. Shared events like login attempts, joke submissions, and permission denied actions provide a complete audit trail and address potential STRIDE  threats.  
 
