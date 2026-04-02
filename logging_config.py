@@ -30,4 +30,4 @@ def configure_logging(app):
     app.logger.handlers.clear()
     app.logger.addHandler(handler)
     app.logger.setLevel(logging.INFO)
-    app.logger.propagate = False
+    app.logger.propagate = True
