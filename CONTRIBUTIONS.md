@@ -366,7 +366,6 @@ all before pip audit
 | Team Best Event | Category | Implemented? | Notes |
 |-----------------|----------|-------------|-------|
 | [event from W10] | Auth / Content / Interaction / Error | ✅ / ⏳ Deferred / ➕ Discovered | [brief note] |
-
 | Successful login | Authentication |  Deferred | To implement as `login_success` in auth route |
 | Failed login attempt | Authentication |  Deferred | To implement as `login_failure` in auth route |
 | Joke submission | Content |  Deferred | To implement as `joke_created` in jokes route |
