@@ -346,6 +346,51 @@ all before pip audit
   opened today are the backlog you carry into feature development.
 
 
+# ICEX 7: The Department of Conditions and Alarm
+
+* **Date:** 2026-03-31
+
+* **Team Members Present:** `@sjpagano`, `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
+
+* **Roles:**
+
+    * Repo Admin: `@sjpagano`
+
+    * Process Lead: `@aidtison`
+
+    * Dev Lead: `@pp31`, `@patelprr`
+
+    * QA Sentinel: `@tiffyou`
+
+* **Summary of Work:** Implemented the rating system including model, API endpoints, and tests, ensuring validation,
+
+idempotency, and proper error handling.
+
+
+
+### Planted Problem (either one)
+
+* **What was the bug?** The Rating model was missing a unique constraint on `(user_id, joke_id)`.
+
+* **What was the consequence?** Duplicate ratings were allowed for the same user and joke, causing the duplicate POST test to fail. * **How was it resolved?** Added `db.UniqueConstraint('user_id', 'joke_id', name='one_rating_per_user_per_joke')` to enforce unique$
+
+### Security Carry-Forward
+
+* **STRIDE threat 1: Tampering**
+
+Users could manipulate rating values (e.g., submitting values outside 1–5). This is mitigated by validating inputs at
+
+the API layer before database insertion.
+
+   
+
+* **STRIDE threat 2: Repudiation**
+
+A user could deny submitting a rating. This is addressed by associating each rating with a logged-in user (`user_id`)
+
+and requiring authentication for all rating endpoints.
+
+
 # ICEX 8: The Minutes of the Ministry
 * **Date:** 2026-04-02
 * **Team Members Present:** ``@aidtison` (Aidan), `@pp31` (Pratik), `@tiffyou` (Tiffany), `@sjpagano` (Sam), `@patelprr (Prakruti)
