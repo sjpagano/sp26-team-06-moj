@@ -61,6 +61,7 @@ def submit_joke():
         }
     }), 201
 
+
 @jokes_bp.route('/jokes/<int:joke_id>/ratings', methods=['POST'])
 @login_required
 def create_rating(joke_id):
