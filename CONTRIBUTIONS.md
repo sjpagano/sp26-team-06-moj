@@ -352,7 +352,7 @@ all before pip audit
 * **Roles:**
     * Repo Admin: `@pp31`
     * Process Lead: `@tiffyou`
-    * Dev Lead: `@aidtison`, sjpagano
+    * Dev Lead: `@aidtison`, `sjpagano`
     * QA Sentinel: `@patelprr`
 * **Summary of Work:**  Set up branch and logging configuration, prepared CONTRIBUTIONS.md with W10 Team Best events, categorized events into Auth, Content, Interaction, and Error.
 
