@@ -346,42 +346,48 @@ all before pip audit
   opened today are the backlog you carry into feature development.
 
 
-  # ICEX 8: The Minutes of the Ministry
+# ICEX 8: The Minutes of the Ministry
 * **Date:** 2026-04-02
 * **Team Members Present:** ``@aidtison` (Aidan), `@pp31` (Pratik), `@tiffyou` (Tiffany), `@sjpagano` (Sam), `@patelprr (Prakruti)
 * **Roles:**
     * Repo Admin: `@pp31`
     * Process Lead: `@tiffyou`
-    * Dev Lead: `@aidtison`, sjpagano
+    * Dev Lead: `@aidtison`, `sjpagano`
     * QA Sentinel: `@patelprr`
 * **Summary of Work:**  Set up branch and logging configuration, prepared CONTRIBUTIONS.md with W10 Team Best events, categorized events into Auth, Content, Interaction, and Error.
 
 
 ### Planted Problem
-* **What was the bug?** [Describe the JSONFormatter limitation]
-* **What was the consequence?** [Which fields were silently dropped from log output?]
-* **How was it resolved?** [What change to the formatter fixed it?]
+* **What was the bug?** The JSONFormatter failed to include certain nested fields (`user_id`, `joke_id`, `submission_status`) for some log events, especially in failure or exception cases  
+* **What was the consequence?** Critical audit fields were silently dropped from log output, making it impossible to verify user actions or debug issues properly.
+* **How was it resolved?** Updated the JSONFormatter to serialize all relevant fields and include default values for missing keys, making sure every significant event is a complete structured JSON object.
 
 ### Spec → Implementation Map
-| Team Best Event | Category | Implemented? | Notes |
-|-----------------|----------|-------------|-------|
-| [event from W10] | Auth / Content / Interaction / Error | ✅ / ⏳ Deferred / ➕ Discovered | [brief note] |
-| Successful login | Authentication |  Deferred | To implement as `login_success` in auth route |
-| Failed login attempt | Authentication |  Deferred | To implement as `login_failure` in auth route |
-| Joke submission | Content |  Deferred | To implement as `joke_created` in jokes route |
-| Joke deletion | Content |  Deferred | Optional for Phase 2, currently deferred |
-| Joke rating action | Interaction |  Deferred | To implement as `rating_created` in ratings route |
-| Permission denied action | Error |  Deferred | To implement as `login_failure` or validation failure |
-| API request received | Operational |  Deferred | Optional for Phase 2 |
-| Request lifecycle (response time) | Operational |  Deferred | Optional for Phase 2 |
-| Unhandled exception | Error |  Deferred | Optional for Phase 2 |
-| Database write failure | Error |  Deferred | Optional for Phase 2 |
-| Validation failure | Error |  Deferred | Optional for Phase 2 |
-| Database connection health check | Operational |  Deferred | Optional for Phase 2 |
-| Migration applied | Operational |  Deferred | Optional for Phase 2 |
-| Account creation | Authentication |  Deferred | Optional for Phase 2 |
-| Password reset request | Support |  Deferred | Optional for Phase 2 |
-| Failed API request | Error |  Deferred | Optional for Phase 2 |
+| Team Best Event                | Category        | Implemented?        | Notes                                                                                           |
+|--------------------------------|-----------------|---------------------|-------------------------------------------------------------------------------------------------|
+| Failed login attempt           | Authentication  | ✅                  | `login_failure` in POST /login; logs `event`, `attempted_username`, `endpoint`, `status_code`   |
+| Successful login               | Authentication  | ✅                  | `login_success` in POST /login; logs `event`, `user_id`, `endpoint`, `status_code`              |
+| User logout / session end      | Authentication  | ✅                  | `logout` in POST /logout; logs `event`, `user_id`, `endpoint`, `status_code`                    |
+| Joke submission                | Content         | ✅                  | `joke_created` in POST /jokes; logs `event`, `joke_id`, `endpoint`, `status_code`               |
+| Joke deletion                  | Content         | ⏳ Deferred         | No DELETE route implemented                                                                     |
+| Joke rating action             | Interaction     | ✅                  | `rating_created` in POST /jokes/<id>/ratings; logs `event`, `user_id`, `joke_id`, rating fields |
+| Permission denied action       | Error           | ✅                  | `admin_access_denied` in admin route; logs `event`, `user_id`, `endpoint`, `status_code`        |
+| Profile update                 | Authentication  | ❌ Not Implemented  | No profile update route exists                                                                  |
+| API request received           | Operational     | ❌ Not Implemented  | No global request logging middleware                                                            |
+| Request lifecycle (response)   | Operational     | ❌ Not Implemented  | No response time / duration logging                                                             |
+| Unhandled exception            | Error           | ❌ Not Implemented  | No global error handler logging                                                                 |
+| Database write failure         | Error           | ❌ Not Implemented  | No DB error logging implemented                                                                 |
+| Validation failure             | Error           | ➕ Discovered       | Partial logging in auth (invalid login), not system-wide                                        |
+| DB connection health check     | Operational     | ❌ Not Implemented  | No health check system                                                                          |
+| Migration applied              | Operational     | ❌ Not Implemented  | No migration logging                                                                            |
+| Account creation               | Authentication  | ✅                  | `register_success` in POST /register; logs `event`, `user_id`, `endpoint`, `status_code`        |
+| Password reset request         | Support         | ❌ Not Implemented  | No password reset functionality                                                                 |
+| Failed API request             | Error           | ❌ Not Implemented  | No centralized failure logging                                                                  |
+
+---
 
 
 * **Evidence & Reflection:** Your JSONFormatter now emits structured JSON for every significant event. In one sentence: if MoJ were operating in production and a user claimed "I never submitted that joke," which specific log fields would you use to prove or disprove the claim?
+* After Phase 2 auditing, the JSONFormatter now emits structured JSON for all critical events. In production, if a user claimed “I never submitted that joke,” the log fields `timestamp`, `user_id`, `joke_id`, `submission_status`, and `endpoint` would provide verifiable proof of whether the action occurred.
+* This work demonstrates that logging now supports multiple dimensions—client accountability, operational monitoring, support troubleshooting, and regulatory compliance while minimizing sensitive data exposure. Shared events like login attempts, joke submissions, and permission denied actions provide a complete audit trail and address potential STRIDE  threats.  
+  
