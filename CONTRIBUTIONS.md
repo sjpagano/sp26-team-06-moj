@@ -363,25 +363,26 @@ all before pip audit
 * **How was it resolved?** Updated the JSONFormatter to serialize all relevant fields and include default values for missing keys, making sure every significant event is a complete structured JSON object.
 
 ### Spec → Implementation Map
-| Team Best Event | Category | Implemented? | Notes |
-|-----------------|----------|-------------|-------|
-| [event from W10] | Auth / Content / Interaction / Error | ✅ / ⏳ Deferred / ➕ Discovered | [brief note] |
-| Successful login | Authentication | y | Implemented as `login_success` in POST /login, logs `timestamp`, `user_id`, `source_ip`, `session_id` |
-| Failed login attempt | Authentication | y | Implemented as `login_failure` in POST /login failure path, logs `timestamp`, `username_attempted`, `source_ip`, `failure_reason` |
-| Joke submission | Content | y | Implemented as `joke_created` in POST /jokes, logs `timestamp`, `user_id`, `joke_id`, `submission_status` |
-| Joke deletion | Content | ⏳ Deferred | Optional for Phase 2; not yet implemented |
-| Joke rating action | Interaction | y | Implemented as `rating_created` in POST /jokes/<id>/ratings, logs `timestamp`, `user_id`, `joke_id`, `rating_value` |
-| Permission denied action | Error | y | Logged in auth routes and validation failures; captures `timestamp`, `user_id`, `attempted_action`, `resource`, `reason` |
-| API request received | Operational | y | Implemented for major endpoints, logs `timestamp`, `request_id`, `endpoint`, `method`, `user_id`, `source_ip` |
-| Request lifecycle (response time) | Operational | y | Logs `duration_ms` per request and flags warnings if over threshold |
-| Unhandled exception | Error | y | Logs `timestamp`, `request_id`, `endpoint`, `exception_type`, `stack_trace` for all uncaught exceptions |
-| Database write failure | Error | y | Logs SQLAlchemy write errors with `timestamp`, `request_id`, `operation`, `model_name`, `error_message` |
-| Validation failure | Error | y | Logs `timestamp`, `request_id`, `endpoint`, `field_name`, `reason` for failed client input |
-| Database connection health check | Operational | y | Periodic health check logs `connection_status`, `latency_ms`, `active_connections` |
-| Migration applied | Operational | y | Logs `migration_id`, `status`, `duration_ms` during schema changes |
-| Account creation | Authentication | y | Logs `timestamp`, `user_id`, `source_ip`, `registration_method` |
-| Password reset request | Support | y | Logs `timestamp`, `user_id`, `source_ip`, `method`, `result` |
-| Failed API request | Error | y | Logs `timestamp`, `endpoint`, `user_id`, `error_message` |
+| Team Best Event                | Category        | Implemented?        | Notes                                                                                           |
+|--------------------------------|-----------------|---------------------|-------------------------------------------------------------------------------------------------|
+| Failed login attempt           | Authentication  | ✅                  | `login_failure` in POST /login; logs `event`, `attempted_username`, `endpoint`, `status_code`   |
+| Successful login               | Authentication  | ✅                  | `login_success` in POST /login; logs `event`, `user_id`, `endpoint`, `status_code`              |
+| User logout / session end      | Authentication  | ✅                  | `logout` in POST /logout; logs `event`, `user_id`, `endpoint`, `status_code`                    |
+| Joke submission                | Content         | ✅                  | `joke_created` in POST /jokes; logs `event`, `joke_id`, `endpoint`, `status_code`               |
+| Joke deletion                  | Content         | ⏳ Deferred         | No DELETE route implemented                                                                     |
+| Joke rating action             | Interaction     | ✅                  | `rating_created` in POST /jokes/<id>/ratings; logs `event`, `user_id`, `joke_id`, rating fields |
+| Permission denied action       | Error           | ✅                  | `admin_access_denied` in admin route; logs `event`, `user_id`, `endpoint`, `status_code`        |
+| Profile update                 | Authentication  | ❌ Not Implemented  | No profile update route exists                                                                  |
+| API request received           | Operational     | ❌ Not Implemented  | No global request logging middleware                                                            |
+| Request lifecycle (response)   | Operational     | ❌ Not Implemented  | No response time / duration logging                                                             |
+| Unhandled exception            | Error           | ❌ Not Implemented  | No global error handler logging                                                                 |
+| Database write failure         | Error           | ❌ Not Implemented  | No DB error logging implemented                                                                 |
+| Validation failure             | Error           | ➕ Discovered       | Partial logging in auth (invalid login), not system-wide                                        |
+| DB connection health check     | Operational     | ❌ Not Implemented  | No health check system                                                                          |
+| Migration applied              | Operational     | ❌ Not Implemented  | No migration logging                                                                            |
+| Account creation               | Authentication  | ✅                  | `register_success` in POST /register; logs `event`, `user_id`, `endpoint`, `status_code`        |
+| Password reset request         | Support         | ❌ Not Implemented  | No password reset functionality                                                                 |
+| Failed API request             | Error           | ❌ Not Implemented  | No centralized failure logging                                                                  |
 
 ---
 
