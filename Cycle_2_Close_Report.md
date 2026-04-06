@@ -112,29 +112,33 @@ One area we did not fully test is the complete JSON formatting behavior of struc
 
 ## 4. Team Retrospective  
 **Start**  
-- 1
-- 2
+- Start writing tests alongside feature development instead of after implementation to improve coverage earlier (especially for complex routes like ratings).
+- Start doing short pre-PR alignment discussions to reduce rework and clarify design decisions before coding.
 
 **Stop**  
-- 1
-- 2
+- Stop delaying integration testing until late in the cycle, which made debugging more difficult when multiple features interacted.
+- Stop relying on assumptions about CI behavior without verifying configurations (as seen in the initial security pipeline issue).
 
 **Continue**  
-- 1
-- 2
+- Continue dividing work by feature modules (auth, ratings, logging), which improved parallel development and ownership.
+- Continue using PR reviews actively, as they helped catch issues like missing authentication checks and logging gaps.
 
 **Cycle 3 Focus**  
+The team needs to focus most on API consistency and contract clarity, since the frontend will depend heavily on predictable request/response behavior.
 
-&emsp;
 
 -----
 
 ## 5. Feed-Forward  
 
-&emsp;
+When a separate React frontend begins consuming our API, one major issue will be that our current routes return HTML templates instead of consistent JSON responses, which will not be usable by a frontend client. We may also encounter problems with inconsistent status codes, missing validation feedback, and unclear API contracts. Additionally, authentication handling (session-based with Flask-Login) may not integrate cleanly with a separate frontend, potentially requiring token-based authentication or adjustments to session handling.
 
 -----
   
 ## 6. Ethical Reflection  
 
-&emsp;
+A reasonable minimum retention period for log data would be around 30 days, since that gives enough time for debugging issues, monitoring the system, and helping users, without holding onto sensitive data longer than necessary.
+
+We would delete more sensitive details first, like IP addresses and very detailed user activity logs, because they pose higher privacy risks. At the same time, we could keep more general or anonymized data for longer to help with understanding system behavior and improving the app.
+
+The data we would keep the longest would be important security-related events, like login attempts or permission changes, since those are necessary for investigating abuse or potential security issues.
