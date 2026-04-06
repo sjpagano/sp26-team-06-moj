@@ -4,31 +4,35 @@
 ### Authentication & Roles (ICEX 5):    
 **PR-Link:**  https://github.iu.edu/csci-p465-p565/sp26-team-06-moj/pull/14
 
-**Summary:**  
+**Summary:** Implemented authentication and role-based access control using Flask-Login, including registration, login/logout, protected admin routes, a security fix by adding @login_required, and comprehensive tests covering authentication and authorization scenarios.
+
 
 
 ### Security CI (ICEX 6):  
 **PR-Link:**  https://github.iu.edu/csci-p465-p565/sp26-team-06-moj/pull/15
 
-**Summary:**   
+**Summary:** Implemented a CI security pipeline using pip-audit with proper dependency installation, integrated STRIDE threat modeling for the login endpoint, and fixed a misconfigured security check that previously scanned an empty environment.
+
 
 
 ### Rating System (ICEX 7):  
 **PR-Link:** https://github.iu.edu/csci-p465-p565/sp26-team-06-moj/pull/21
 
-**Summary:**
+**Summary:** Developed a rating system with multi-dimensional scoring, including API endpoints, validation, and idempotency enforcement using a database-level UniqueConstraint to prevent duplicate ratings per user per joke.
+
 
 
 ### Structured Logging (ICEX 8):  
 **PR-Link:**  https://github.iu.edu/csci-p465-p565/sp26-team-06-moj/pull/22
 
-**Summary:** 
+**Summary:** Implemented structured JSON logging with a custom formatter, ensuring all critical events include complete metadata fields (e.g., user_id, joke_id), and fixed an issue where important audit fields were being dropped from log output.
+
 
 
 ### Bug fixes / other: [Any additional PRs merged during Cycle 2]  
 **PR-Link:**
 
-**Summary:** 
+**Summary:** Resolved multiple issues across authentication, security, ratings, and logging systems, including enforcing proper authentication checks, fixing CI security configuration, ensuring database integrity constraints, and improving logging completeness for auditability.
 
 -----
 
