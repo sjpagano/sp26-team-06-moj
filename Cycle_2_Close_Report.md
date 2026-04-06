@@ -65,19 +65,19 @@ While this modular approach introduces some overhead in terms of structure and c
 -----
 
 ## 3. Test Health  
-### 3a. Coverage snapshot  
-Name                     Stmts   Miss  Cover   Missing
-------------------------------------------------------
-app/__init__.py             30      3    90%   21, 46-47
-app/config.py                4      0   100%
-app/extensions.py            2      0   100%
-app/models.py               36      2    94%   25, 45
-app/routes/__init__.py       0      0   100%
-app/routes/auth.py          50     10    80%   17, 59-68, 100-114, 133-145
-app/routes/jokes.py         30      0   100%
-app/routes/ratings.py       51     38    25%   12-66, 81-94, 109-148
-------------------------------------------------------
-TOTAL                      203     53    74%
+### 3a. Coverage snapshot
+
+| File                     | Stmts | Miss | Cover | Missing                          |
+|--------------------------|------:|-----:|------:|----------------------------------|
+| app/__init__.py          | 30    | 3    | 90%   | 21, 46–47                        |
+| app/config.py            | 4     | 0    | 100%  | —                                |
+| app/extensions.py        | 2     | 0    | 100%  | —                                |
+| app/models.py            | 36    | 2    | 94%   | 25, 45                           |
+| app/routes/__init__.py   | 0     | 0    | 100%  | —                                |
+| app/routes/auth.py       | 50    | 10   | 80%   | 17, 59–68, 100–114, 133–145      |
+| app/routes/jokes.py      | 30    | 0    | 100%  | —                                |
+| app/routes/ratings.py    | 51    | 38   | 25%   | 12–66, 81–94, 109–148            |
+| **TOTAL**                | **203** | **53** | **74%** | —                              |
 The coverage report from CI indicates an overall coverage of 74%. While most modules such as configuration, extensions, and jokes routes have high coverage, the ratings route currently has lower coverage due to the complexity of handling multiple edge cases and validation logic. This highlights an area for improvement in future iterations.
 
 ### 3b. Edge cases explicitly tested  
