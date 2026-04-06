@@ -66,13 +66,42 @@ While this modular approach introduces some overhead in terms of structure and c
 
 ## 3. Test Health  
 ### 3a. Coverage snapshot  
-
+Name                     Stmts   Miss  Cover   Missing
+------------------------------------------------------
+app/__init__.py             30      3    90%   21, 46-47
+app/config.py                4      0   100%
+app/extensions.py            2      0   100%
+app/models.py               36      2    94%   25, 45
+app/routes/__init__.py       0      0   100%
+app/routes/auth.py          50     10    80%   17, 59-68, 100-114, 133-145
+app/routes/jokes.py         30      0   100%
+app/routes/ratings.py       51     38    25%   12-66, 81-94, 109-148
+------------------------------------------------------
+TOTAL                      203     53    74%
 
 ### 3b. Edge cases explicitly tested  
+1. test_duplicate_rating_returns_409  
+GIVEN a user has already rated a joke  
+WHEN they attempt to submit another rating for the same joke  
+THEN the API returns a 409 Conflict and prevents duplicate entries  
 
+2. test_invalid_score_returns_400  
+GIVEN a rating score outside the valid range (1–5)  
+WHEN the user submits the rating  
+THEN the API returns a 400 Bad Request  
+
+3. test_login_failure_emits_warning  
+GIVEN invalid login credentials  
+WHEN a login attempt is made  
+THEN a WARNING log event with event="login_failure" is emitted  
+
+4. test_rating_created_emits_log_event  
+GIVEN a valid rating submission  
+WHEN a user submits a rating  
+THEN an INFO log event with event="rating_created" including joke_id is emitted  
 
 ### 3c. What chose not to test  
-
+One area we did not fully test is the complete JSON formatting behavior of structured logging across all routes. While our tests verify that log events are emitted with correct levels and attributes using caplog, validating the full JSON output structure would require more complex integration testing and log parsing. Due to time constraints and the increased complexity of mocking logging infrastructure, we prioritized testing event emission and correctness over full formatting validation.
 &emsp;
 
 -----
