@@ -436,3 +436,9 @@ and requiring authentication for all rating endpoints.
 * After Phase 2 auditing, the JSONFormatter now emits structured JSON for all critical events. In production, if a user claimed “I never submitted that joke,” the log fields `timestamp`, `user_id`, `joke_id`, `submission_status`, and `endpoint` would provide verifiable proof of whether the action occurred.
 * This work demonstrates that logging now supports multiple dimensions—client accountability, operational monitoring, support troubleshooting, and regulatory compliance while minimizing sensitive data exposure. Shared events like login attempts, joke submissions, and permission denied actions provide a complete audit trail and address potential STRIDE  threats.  
   
+
+# Cycle 2 Close — moj-c2-v1.0
+* **Date:** 2026-04-06
+* **Team Members:** `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`, `@sjpagano`
+* **Summary:** Cycle 2 introduced core application functionality including authentication and role-based access control, a multi-dimensional rating system, structured JSON logging, and a security-aware CI pipeline. The team also fixed planted issues related to authentication enforcement, dependency scanning, database constraints, and logging completeness. Moving into Cycle 3, the team is prepared to build a frontend client while maintaining strong API design, testing practices, and observability.
+* **Key Design Choice (one sentence):** Enforcing a single rating per user per joke using a database-level UniqueConstraint ensured data integrity and simplified API behavior through idempotent POST/PUT operations.
