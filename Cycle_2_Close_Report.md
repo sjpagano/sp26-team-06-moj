@@ -78,6 +78,7 @@ app/routes/jokes.py         30      0   100%
 app/routes/ratings.py       51     38    25%   12-66, 81-94, 109-148
 ------------------------------------------------------
 TOTAL                      203     53    74%
+The coverage report from CI indicates an overall coverage of 74%. While most modules such as configuration, extensions, and jokes routes have high coverage, the ratings route currently has lower coverage due to the complexity of handling multiple edge cases and validation logic. This highlights an area for improvement in future iterations.
 
 ### 3b. Edge cases explicitly tested  
 1. test_duplicate_rating_returns_409  
@@ -101,8 +102,7 @@ WHEN a user submits a rating
 THEN an INFO log event with event="rating_created" including joke_id is emitted  
 
 ### 3c. What chose not to test  
-One area we did not fully test is the complete JSON formatting behavior of structured logging across all routes. While our tests verify that log events are emitted with correct levels and attributes using caplog, validating the full JSON output structure would require more complex integration testing and log parsing. Due to time constraints and the increased complexity of mocking logging infrastructure, we prioritized testing event emission and correctness over full formatting validation.
-&emsp;
+One area we did not fully test is the complete JSON formatting behavior of structured logging across all routes. While our tests verify that log events are emitted with correct levels and attributes using caplog, validating the full JSON output structure would require more complex integration testing and log parsing. Due to time constraints and the increased complexity of mocking logging infrastructure, we prioritized testing core functionality and event emission over full formatting validation.
 
 -----
 
