@@ -1,4 +1,5 @@
 from flask import jsonify, current_app
+
 from app.models import Joke
 from . import api_v1_bp
 
@@ -24,7 +25,7 @@ def get_joke_count():
             "status": "ok"
         }), 200
 
-        except Exception as e:
+    except Exception as e:
         current_app.logger.exception("Failed to retrieve joke count")
         return jsonify({
             "error": {
