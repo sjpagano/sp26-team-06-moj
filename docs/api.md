@@ -7,11 +7,10 @@ Returns the total number of jokes in the database.
 ---
 
 ### Request
-
-- **Method:** GET  
-- **Authentication:** Not required  
-- **Query Parameters:** None  
-- **Request Body:** None  
+- **Method:** GET
+- **Authentication:** Not required
+- **Query Parameters:** None
+- **Request Body:** None
 
 ---
 
@@ -21,4 +20,4 @@ Returns the total number of jokes in the database.
 {
   "data": { "count": 42 },
   "status": "ok"
-}=
+}
