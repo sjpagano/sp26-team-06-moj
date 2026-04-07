@@ -444,15 +444,22 @@ and requiring authentication for all rating endpoints.
 * **Key Design Choice (one sentence):** Enforcing a single rating per user per joke using a database-level UniqueConstraint ensured data integrity and simplified API behavior through idempotent POST/PUT operations.
 
 # ICEX 9: The Great Joke-O-Meter
-* **Date:** YYYY-MM-DD
-* **Team Members Present:** `@user1`, `@user2`, `@user3`, `@user4`
+* **Date:** 2026-04-07
+* **Team Members Present:** `@sjpagano`, `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
 * **Roles:**
     * Repo Admin: `@sjpagano`
     * Process Lead: `@patelprr`
     * Dev Lead: `@pp31`, `@aiditison'
     * QA Sentinel: `@tiffyou`
-* **Summary of Work:** [1-2 sentences on what was accomplished]
+* **Summary of Work:**
+The team implemented the new API endpoint `GET /api/v1/jokes/count` to return the total number of jokes in the database. We added proper API documentation, structured logging, error handling, and test cases to ensure correctness and consistency.
+
+---
 
 ### API Contract Reflection
-* **Contract completeness:** Could a developer who has never seen your Flask code build a working `fetch()` call from `docs/api.md` alone? What would they still need to know that the document does not say?
-* **Pagination question:** What happens to a client consuming `GET /api/v1/jokes` when there are 10,000 jokes and no pagination? How does the count endpoint enable a fix?
+
+* **Contract completeness:**
+Yes, a developer who has never seen the Flask code can build a working `fetch()` call using only `docs/api.md`. The document clearly specifies the endpoint URL, HTTP method, response structure, and possible error cases. The only additional information they might need is the base URL of the deployed server if it differs from the local environment.
+
+* **Pagination question:**
+If a client consumes `GET /api/v1/jokes` with 10,000 jokes and no pagination, it would result in slow performance, high memory usage, and poor user experience because all data is loaded at once. The count endpoint helps solve this by providing the total number of jokes, allowing the client to implement pagination (e.g., loading a limited number of jokes per request and calculating total pages).
