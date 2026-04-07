@@ -52,7 +52,7 @@ class TestJokeCountEndpoint:
         response = client.post('/api/v1/jokes/count')
         assert response.status_code == 405
 
- def test_joke_count_increments_after_insert(self, client, sample_joke):
+     def test_joke_count_increments_after_insert(self, client, sample_joke):
         """
         GIVEN an application with jokes in the database
         WHEN a new joke is added using the sample_joke fixture
