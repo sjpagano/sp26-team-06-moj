@@ -24,10 +24,11 @@ def get_joke_count():
             "status": "ok"
         }), 200
 
-    except Exception:
+        except Exception as e:
+        current_app.logger.exception("Failed to retrieve joke count")
         return jsonify({
             "error": {
                 "code": "INTERNAL_ERROR",
-                "message": "Unable to retrieve joke count."
+                "message": str(e)
             }
         }), 500
