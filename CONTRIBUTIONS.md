@@ -442,3 +442,17 @@ and requiring authentication for all rating endpoints.
 * **Team Members:** `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`, `@sjpagano`
 * **Summary:** Cycle 2 introduced core application functionality including authentication and role-based access control, a multi-dimensional rating system, structured JSON logging, and a security-aware CI pipeline. The team also fixed planted issues related to authentication enforcement, dependency scanning, database constraints, and logging completeness. Moving into Cycle 3, the team is prepared to build a frontend client while maintaining strong API design, testing practices, and observability.
 * **Key Design Choice (one sentence):** Enforcing a single rating per user per joke using a database-level UniqueConstraint ensured data integrity and simplified API behavior through idempotent POST/PUT operations.
+
+# ICEX 9: The Great Joke-O-Meter
+* **Date:** YYYY-MM-DD
+* **Team Members Present:** `@user1`, `@user2`, `@user3`, `@user4`
+* **Roles:**
+    * Repo Admin: `@sjpagano`
+    * Process Lead: `@patelprr`
+    * Dev Lead: `@pp31`, `@aiditison'
+    * QA Sentinel: `@tiffyou`
+* **Summary of Work:** [1-2 sentences on what was accomplished]
+
+### API Contract Reflection
+* **Contract completeness:** Could a developer who has never seen your Flask code build a working `fetch()` call from `docs/api.md` alone? What would they still need to know that the document does not say?
+* **Pagination question:** What happens to a client consuming `GET /api/v1/jokes` when there are 10,000 jokes and no pagination? How does the count endpoint enable a fix?
