@@ -52,23 +52,19 @@ class TestJokeCountEndpoint:
         response = client.post('/api/v1/jokes/count')
         assert response.status_code == 405
 
-    # Optional stretch test
-    def test_joke_count_increments_after_insert(self, client, sample_joke):
+ def test_joke_count_increments_after_insert(self, client, sample_joke):
         """
         GIVEN an application with jokes in the database
-        WHEN a new joke is inserted via the test client
+        WHEN a new joke is added using the sample_joke fixture
         THEN GET /api/v1/jokes/count should return a count incremented by 1
 
         Level: HAPPY PATH
         """
-        # Get current count
         response = client.get('/api/v1/jokes/count')
         initial_count = response.get_json()["data"]["count"]
 
-        # Insert new joke
-        client.post('/api/v1/jokes', json={"text": "Why did the chicken cross the road? To test!"})
+        _ = sample_joke(text="Why did the chicken cross the road? To test!")
 
-        # Get new count
         response = client.get('/api/v1/jokes/count')
         new_count = response.get_json()["data"]["count"]
 
