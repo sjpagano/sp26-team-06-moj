@@ -24,6 +24,7 @@ def get_joke_count():
             "data": {"count": count},
             "status": "ok"
         }), 200
+
     except Exception:
         return jsonify({
             "error": {
