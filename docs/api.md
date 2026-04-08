@@ -1,0 +1,23 @@
+# Ministry of Jokes API
+
+## GET /api/v1/jokes/count
+
+Returns the total number of jokes in the database.
+
+---
+
+### Request
+- **Method:** GET
+- **Authentication:** Not required
+- **Query Parameters:** None
+- **Request Body:** None
+
+---
+
+### Success Response (200 OK)
+
+```json
+{
+  "data": { "count": 42 },
+  "status": "ok"
+}
