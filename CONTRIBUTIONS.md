@@ -463,3 +463,41 @@ Yes, a developer who has never seen the Flask code can build a working `fetch()`
 
 * **Pagination question:**
 If a client consumes `GET /api/v1/jokes` with 10,000 jokes and no pagination, it would result in slow performance, high memory usage, and poor user experience because all data is loaded at once. The count endpoint helps solve this by providing the total number of jokes, allowing the client to implement pagination (e.g., loading a limited number of jokes per request and calculating total pages).
+
+---
+
+# ICEX 10: The Display Terminal
+* **Date:** 2026-04-09
+* **Team Members Present:** `@sjpagano`, `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
+* **Roles:**
+    * Repo Admin: `@pp31`
+    * Process Lead: `@aidtison`
+    * Dev Lead: `@patelprr`, `@tiffyou`
+    * QA Sentinel: `@sjpagano`
+* **Summary of Work:** [1-2 sentences on what was accomplished]
+
+### Timing Report
+* **Start time:** 3:00 PM
+* **End time:** 3:22 PM
+* **Total elapsed:** 22 Minutes
+* **Biggest time sink:** Testing and trying to break the data on localhost
+* **Comfort level with React after this ICEX:** 5
+
+### Component Tree
+Paste or describe the component tree for your app (see Process Lead's sketch):
+* **App** — owns: [what data/state]
+  * **JokeCount** — receives: [what props]
+  * **JokeList** — receives: [what props]
+App (state: showJokes, data: JOKES)
+├── JokeCount (props: count)
+├── button (toggles showJokes)
+└── JokeList (props: jokes)
+     ├── li (joke 1)
+     ├── li (joke 2)
+     └── li (joke 3)
+
+### Reflection
+* **Props vs. state:** In your own words, what is the difference between a prop and a state variable? Which component in this ICEX owns state? Which components only receive props?  
+Props are data passed from a parent component down to child components and are read-only, meaning the child cannot change them. State is data that is managed within a component and can change over time, causing the component to re-render. In this ICEX, the `App` component owns the state (`showJokes`) and controls the data (`JOKES`). The `JokeCount` and `JokeList` components only receive props (`count` and `jokes`) and are responsible only for displaying information, not managing it.
+* **The seam:** The `JOKES` array at the top of `App.jsx` is hardcoded. Next week, `fetch()` will replace it with data from the Flask API. Which files would need to change? Which files would stay exactly the same? What does that tell you about how this code is organized?
+Only the `App.jsx` file would need to change when replacing the hardcoded `JOKES` array with a `fetch()` call to the Flask API. The `JokeList.jsx` and `JokeCount.jsx` components would stay exactly the same because they only depend on the props they receive, not where the data comes from. This shows that the code is organized using separation of concerns, where data handling and UI rendering are kept independent, making the application easier to update and maintain.
