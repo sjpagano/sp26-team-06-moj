@@ -64,6 +64,10 @@ def get_jokes():
             },
             "status": "ok"
         }), 200
-    except Exception as e:
-        print("ERROR:", e)
-        raise
+    except Exception:
+        return jsonify({
+            "error": {
+                "code": "INTERNAL_ERROR",
+                "message": "Unable to retrieve jokes."
+            }
+        }), 500
