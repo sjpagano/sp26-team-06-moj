@@ -1,7 +1,7 @@
 class TestApiV1Jokes:
     """Tests for API v1 joke endpoints."""
 
-    def test_api_v1_count_route_exists(self, client):
+    def test_api_v1_count_route_exists(client):
         """
         GIVEN an application with the API v1 blueprint registered
         WHEN the client sends GET /api/v1/jokes/count
@@ -12,7 +12,7 @@ class TestApiV1Jokes:
         response = client.get('/api/v1/jokes/count')
         assert response.status_code != 404
 
-    def test_api_v1_count_route_returns_json(self, client):
+    def test_api_v1_count_route_returns_json(client):
         """
         GIVEN an application with the API v1 blueprint registered
         WHEN the client sends GET /api/v1/jokes/count
@@ -30,7 +30,7 @@ class TestApiV1Jokes:
         assert "count" in body["data"]
 
 
-def test_get_jokes_returns_200(self, client):
+def test_get_jokes_returns_200(client):
     """
     GIVEN an application with the API v1 blueprint registered
     WHEN the client sends GET /api/v1/jokes
@@ -41,7 +41,7 @@ def test_get_jokes_returns_200(self, client):
     response = client.get('/api/v1/jokes')
     assert response.status_code == 200
 
-def test_get_jokes_returns_envelope(self, client):
+def test_get_jokes_returns_envelope(client):
     """
     GIVEN an application with jokes in the database
     WHEN the client sends GET /api/v1/jokes
@@ -55,7 +55,7 @@ def test_get_jokes_returns_envelope(self, client):
     assert body["status"] == "ok"
     assert isinstance(body["data"]["jokes"], list)
 
-def test_get_jokes_fields_are_filtered(self, client, seed_joke):
+def test_get_jokes_fields_are_filtered(client, seed_joke):
     """
     GIVEN a joke exists in the database
     WHEN the client sends GET /api/v1/jokes
@@ -68,7 +68,7 @@ def test_get_jokes_fields_are_filtered(self, client, seed_joke):
     joke = body["data"]["jokes"][0]
     assert set(joke.keys()) == {"id", "text", "author"}
 
-def test_get_jokes_wrong_method_returns_405(self, client):
+def test_get_jokes_wrong_method_returns_405(client):
     """
     GIVEN the API v1 blueprint is registered
     WHEN the client sends DELETE /api/v1/jokes
