@@ -32,3 +32,45 @@ def get_joke_count():
                 "message": "Unable to retrieve joke count."
             }
         }), 500
+
+
+@api_v1_bp.route('/jokes', methods=['GET'])
+def get_jokes():
+    """Return all jokes with only the fields the frontend needs."""
+    try:
+        jokes = Joke.query.all()
+        
+        current_app.logger.info(
+            "Jokes list requested",
+            extra={
+                "event": "jokes_list_requested",
+                "count": len(jokes),
+                "endpoint": "GET /api/v1/jokes",
+                "status_code": 200
+            }
+        )
+        
+        return jsonify({
+            "data": {
+                "jokes": [
+                    {
+                        "id": joke.id,
+                        "text": joke.text,
+                        "author": joke.author.username
+                            if joke.author else "anonymous"
+                    }
+                    for joke in jokes
+                ]
+            },
+            "status": "ok"
+        }), 200
+    except Exception:
+        return jsonify({
+            "error": {
+                "code": "INTERNAL_ERROR",
+                "message": "Unable to retrieve jokes."
+            }
+        }), 500
+
+
+
