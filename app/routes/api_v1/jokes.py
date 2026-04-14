@@ -49,7 +49,7 @@ def get_jokes():
                 "status_code": 200
             }
         )
-        
+
         return jsonify({
             "data": {
                 "jokes": [
