@@ -55,7 +55,7 @@ def test_get_jokes_returns_envelope(client):
     assert body["status"] == "ok"
     assert isinstance(body["data"]["jokes"], list)
 
-def test_get_jokes_fields_are_filtered(client, seed_joke):
+def test_get_jokes_fields_are_filtered(client):
     """
     GIVEN a joke exists in the database
     WHEN the client sends GET /api/v1/jokes
