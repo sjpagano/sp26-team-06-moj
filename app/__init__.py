@@ -33,7 +33,8 @@ def create_app(config=None):
     Migrate(app, db)
 
     from .routes.jokes import jokes_bp
-    app.register_blueprint(jokes_bp)
+    app.register_blueprint(jokes_bp, url_prefix="/api/v1")
+   # app.register_blueprint(jokes_bp)
 
     from .routes.auth import auth_bp
     app.register_blueprint(auth_bp)
