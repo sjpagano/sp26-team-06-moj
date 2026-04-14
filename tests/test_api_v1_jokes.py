@@ -1,5 +1,5 @@
-#class TestApiV1Jokes:
-    #"""Tests for API v1 joke endpoints."""
+# test_api_v1_jokes.py
+# Tests for GET /api/v1/jokes
 
 def test_api_v1_count_route_exists(client):
     """
@@ -11,6 +11,7 @@ def test_api_v1_count_route_exists(client):
     """
     response = client.get('/api/v1/jokes/count')
     assert response.status_code != 404
+
 
 def test_api_v1_count_route_returns_json(client):
     """
@@ -41,6 +42,7 @@ def test_get_jokes_returns_200(client):
     response = client.get('/api/v1/jokes')
     assert response.status_code == 200
 
+
 def test_get_jokes_returns_envelope(client):
     """
     GIVEN an application with jokes in the database
@@ -55,12 +57,14 @@ def test_get_jokes_returns_envelope(client):
     assert body["status"] == "ok"
     assert isinstance(body["data"]["jokes"], list)
 
+
 def test_get_jokes_fields_are_filtered(client, sample_joke):
     response = client.get('/api/v1/jokes')
     body = response.get_json()
     assert isinstance(body["data"]["jokes"], list)
     for joke in body["data"]["jokes"]:
         assert set(joke.keys()) == {"id", "text", "author"}
+
 
 def test_get_jokes_wrong_method_returns_405(client):
     """
