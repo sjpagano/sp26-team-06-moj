@@ -65,8 +65,9 @@ def test_get_jokes_fields_are_filtered(client):
     """
     response = client.get('/api/v1/jokes')
     body = response.get_json()
-    joke = body["data"]["jokes"][0]
-    assert set(joke.keys()) == {"id", "text", "author"}
+    assert isinstance(body["data"]["jokes"], list)
+    for joke in body["data"]["jokes"]:
+        assert set(joke.keys()) == {"id", "text", "author"}
 
 def test_get_jokes_wrong_method_returns_405(client):
     """
