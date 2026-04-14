@@ -6,7 +6,7 @@ from .extensions import db
 
 from logging_config import configure_logging
 
-from falsk_cors import CORS
+from flask_cors import CORS
 
 login_manager = LoginManager()
 login_manager.unauthorized_handler(
