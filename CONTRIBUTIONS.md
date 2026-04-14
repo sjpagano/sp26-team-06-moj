@@ -542,16 +542,34 @@ Only the `App.jsx` file would need to change when replacing the hardcoded `JOKES
     * Process Lead: `@patelprr`
     * Dev Lead: `@sjpagano` `@aidtison`
     * QA Sentinel: `@tiffyou`
-* **Summary of Work:** [1-2 sentences on what was accomplished]
+* **Summary of Work:** In Phase 2, we connected the React frontend to the Flask backend using live API calls, configured CORS to allow secure communication with the frontend, verified the API contract using curl, and resolved a backend database initialization issue so both endpoints return correct data.
+
+---
 
 ### Separation of Concerns — The Proof
-* **Which files changed** between ICEX 10 and ICEX 11? List them.
-* **Which files did NOT change?** List them.
-* **What does this tell you** about how the component tree is organized? In one sentence: why did the child components survive a complete data source replacement without a single edit?
+
+* **Which files changed:**  
+app/__init__.py, app/routes/api_v1/jokes.py, frontend/src/App.jsx, docs/api.md, tests/test_api_v1_jokes.py, .gitignore, CONTRIBUTIONS.md
+
+* **Which files did NOT change:**  
+frontend/src/components/JokeList.jsx, frontend/src/components/JokeCount.jsx
+
+* **What does this tell you:**  
+The child components did not require any changes because they only depend on props, not on how data is fetched, which demonstrates a clear separation between data logic and UI components.
+
+---
 
 ### CORS Reflection
-* **What is CORS protecting against?** Describe the attack scenario from L11 in your own words (not a copy of the slide).
-* **Why a whitelist, not a wildcard?** Your CORS config names `http://localhost:5173` specifically. What would go wrong if you used `origins="*"` and your app had authenticated endpoints?
+
+* **What is CORS protecting against?**  
+CORS prevents unauthorized websites from making requests to our backend through a user’s browser and accessing sensitive data without permission, especially when users are authenticated.
+
+* **Why a whitelist, not a wildcard?**  
+Using a whitelist ensures that only trusted origins like our React frontend can access the API. If we used `origins="*"`, any website could send requests to our backend, which would be unsafe for endpoints involving user data or authentication.
+
+---
 
 ### Contract Verification
-* **Did `docs/api.md` match the actual response?** If you found a mismatch during Step 4, describe it: what did the doc say, what did the code return, and which one did you fix?
+
+* **Did `docs/api.md` match the actual response?**  
+Yes, the API responses match the documented contract. The `GET /api/v1/jokes` endpoint returns a JSON envelope with `data` and `status`, and each joke contains exactly `id`, `text`, and `author`. The `GET /api/v1/jokes/count` endpoint correctly returns `data.count`. Initially, both endpoints returned a 500 error due to missing database tables and data, but after initializing the database and seeding test data, both endpoints now return 200 OK with the expected structure.
