@@ -16,7 +16,7 @@ login_manager.unauthorized_handler(
 
 def create_app(config=None):
     app = Flask(__name__)
-    
+
     CORS(app, origins=["http://localhost:5173"])
 
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///moj.db'
