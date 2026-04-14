@@ -6,6 +6,8 @@ from .extensions import db
 
 from logging_config import configure_logging
 
+from falsk_cors import CORS
+
 login_manager = LoginManager()
 login_manager.unauthorized_handler(
     lambda: (jsonify({'error': 'Unauthorized'}), 401)
@@ -14,6 +16,7 @@ login_manager.unauthorized_handler(
 
 def create_app(config=None):
     app = Flask(__name__)
+    CORS(app, origins=["http://localhost:5173"])
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///moj.db'
     app.config['SECRET_KEY'] = 'dev-secret-key'
 
