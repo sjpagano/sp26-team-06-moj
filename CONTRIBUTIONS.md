@@ -533,3 +533,25 @@ Only the `App.jsx` file would need to change when replacing the hardcoded `JOKES
 
 ### Contract Verification
 * **Did `docs/api.md` match the actual response?** If you found a mismatch during Step 4, describe it: what did the doc say, what did the code return, and which one did you fix?
+
+# ICEX 11: The Ministry's Two-Speed Dispatch
+* **Date:** 2026-04-14
+* **Team Members Present:** `@sjpagano`, `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
+* **Roles:**
+    * Repo Admin: `@pp31`
+    * Process Lead: `@patelprr`
+    * Dev Lead: `@sjpagano` `@aidtison`
+    * QA Sentinel: `@tiffyou`
+* **Summary of Work:** [1-2 sentences on what was accomplished]
+
+### Separation of Concerns — The Proof
+* **Which files changed** between ICEX 10 and ICEX 11? List them.
+* **Which files did NOT change?** List them.
+* **What does this tell you** about how the component tree is organized? In one sentence: why did the child components survive a complete data source replacement without a single edit?
+
+### CORS Reflection
+* **What is CORS protecting against?** Describe the attack scenario from L11 in your own words (not a copy of the slide).
+* **Why a whitelist, not a wildcard?** Your CORS config names `http://localhost:5173` specifically. What would go wrong if you used `origins="*"` and your app had authenticated endpoints?
+
+### Contract Verification
+* **Did `docs/api.md` match the actual response?** If you found a mismatch during Step 4, describe it: what did the doc say, what did the code return, and which one did you fix?
