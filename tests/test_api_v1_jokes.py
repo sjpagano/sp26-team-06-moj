@@ -55,14 +55,7 @@ def test_get_jokes_returns_envelope(client):
     assert body["status"] == "ok"
     assert isinstance(body["data"]["jokes"], list)
 
-def test_get_jokes_fields_are_filtered(client):
-    """
-    GIVEN a joke exists in the database
-    WHEN the client sends GET /api/v1/jokes
-    THEN each joke object should contain only 'id', 'text', and 'author'
-
-    Level: EDGE CASE
-    """
+def test_get_jokes_fields_are_filtered(client, sample_joke):
     response = client.get('/api/v1/jokes')
     body = response.get_json()
     assert isinstance(body["data"]["jokes"], list)
