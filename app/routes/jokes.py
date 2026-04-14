@@ -12,7 +12,11 @@ def get_jokes():
     jokes = Joke.query.all()
     return jsonify({
         'status': 'ok',
-        'data': {'jokes': [{'id': j.id, 'text': j.text} for j in jokes]}
+        'data': {'jokes': [{
+           # 'id': j.id, 'text': j.text
+        'id': j.id,
+        'text': j.text,
+        'author': j.author.username if j.author else "anonymous"} for j in jokes]}
     }), 200
 
 
