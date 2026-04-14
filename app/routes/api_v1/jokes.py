@@ -34,10 +34,11 @@ def get_jokes():
 
         return jsonify(response), 200
 
-    except Exception:
+    except Exception as e:
+        current_app.logger.error(f"Error in get_jokes: {e}", exc_info=True)
         return jsonify({
             "error": {
                 "code": "INTERNAL_ERROR",
-                "message": "Unable to retrieve jokes."
+                "message": str(e)   # TEMP: expose real error
             }
         }), 500
