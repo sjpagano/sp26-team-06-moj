@@ -502,3 +502,34 @@ App (state: showJokes, data: JOKES)
 Props are data passed from a parent component down to child components and are read-only, meaning the child cannot change them. State is data that is managed within a component and can change over time, causing the component to re-render. In this ICEX, the `App` component owns the state (`showJokes`) and controls the data (`JOKES`). The `JokeCount` and `JokeList` components only receive props (`count` and `jokes`) and are responsible only for displaying information, not managing it.
 * **The seam:** The `JOKES` array at the top of `App.jsx` is hardcoded. Next week, `fetch()` will replace it with data from the Flask API. Which files would need to change? Which files would stay exactly the same? What does that tell you about how this code is organized?
 Only the `App.jsx` file would need to change when replacing the hardcoded `JOKES` array with a `fetch()` call to the Flask API. The `JokeList.jsx` and `JokeCount.jsx` components would stay exactly the same because they only depend on the props they receive, not where the data comes from. This shows that the code is organized using separation of concerns, where data handling and UI rendering are kept independent, making the application easier to update and maintain.
+
+
+# ICEX 11: The Ministry's Two-Speed Dispatch
+* **Date:** YYYY-MM-DD
+* **Team Members Present:** @sjpagano`, `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
+* **Roles:**
+    * Repo Admin: `@pp31
+    * Process Lead: @tiffyou`
+    * Dev Lead: ``@aidtison` @sjpagano
+    * QA Sentinel: `@patelprr`
+* **Summary of Work:** [1-2 sentences on what was accomplished]
+
+### Separation of Concerns — The Proof
+* **Which files changed** between ICEX 10 and ICEX 11? List them.
+* **Which files did NOT change?** List them.
+* **What does this tell you** about how the component tree is organized? In one sentence: why did the child components survive a complete data source replacement without a single edit?
+
+### Timing Report
+* **Start time:** 3;05 
+* **End time:** [Clock time when DoD check completed]
+* **Total elapsed:** [Minutes]
+* **Biggest time sink:** [What took the longest? Node install, typing the components, understanding JSX, debugging a syntax error, something else?]
+* **Comfort level with React after this ICEX:** [1–5 scale, where 1 = "completely lost" and 5 = "I could build another component from scratch"]
+
+
+### CORS Reflection
+* **What is CORS protecting against?** Describe the attack scenario from L11 in your own words (not a copy of the slide).
+* **Why a whitelist, not a wildcard?** Your CORS config names `http://localhost:5173` specifically. What would go wrong if you used `origins="*"` and your app had authenticated endpoints?
+
+### Contract Verification
+* **Did `docs/api.md` match the actual response?** If you found a mismatch during Step 4, describe it: what did the doc say, what did the code return, and which one did you fix?
