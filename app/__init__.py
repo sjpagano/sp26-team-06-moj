@@ -18,7 +18,7 @@ def create_app(config=None):
     app = Flask(__name__)
     
     CORS(app, origins=["http://localhost:5173"])
-    
+
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///moj.db'
     app.config['SECRET_KEY'] = 'dev-secret-key'
 
