@@ -21,3 +21,26 @@ Returns the total number of jokes in the database.
   "data": { "count": 42 },
   "status": "ok"
 }
+
+## GET /api/v1/jokes
+
+### Method
+GET
+
+### Authentication
+None required
+
+### Success Response
+```json
+{
+  "data": {
+    "jokes": [
+      {
+        "id": 1,
+        "text": "Example joke",
+        "author": "username"
+      }
+    ]
+  },
+  "status": "ok"
+}
