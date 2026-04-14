@@ -56,8 +56,7 @@ def get_jokes():
                     {
                         "id": joke.id,
                         "text": joke.text,
-                        "author": joke.author.username
-                            if joke.author else "anonymous"
+                        "author": joke.author.username if joke.author else "anonymous"
                     }
                     for joke in jokes
                 ]
