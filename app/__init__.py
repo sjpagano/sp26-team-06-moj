@@ -38,9 +38,6 @@ def create_app(config=None):
     from .routes.auth import auth_bp
     app.register_blueprint(auth_bp)
 
-    from .routes.ratings import ratings_bp
-    app.register_blueprint(ratings_bp)
-
     from .routes.jokes import jokes_bp
     app.register_blueprint(jokes_bp)
 
