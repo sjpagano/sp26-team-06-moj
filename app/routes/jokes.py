@@ -4,6 +4,7 @@ from app.models import db, Joke
 
 jokes_bp = Blueprint('jokes', __name__)
 
+
 @jokes_bp.route('/jokes', methods=['GET'])
 def get_jokes():
     jokes = Joke.query.all()
@@ -16,6 +17,7 @@ def get_jokes():
             ]
         }
     }), 200
+
 
 @jokes_bp.route('/jokes', methods=['POST'])
 def create_joke():
@@ -93,6 +95,7 @@ def create_rating(joke_id):
         "status": "created",
         "message": "Rating created"
     }), 201
+
 
 @jokes_bp.route('/jokes', methods=['PUT', 'DELETE'])
 def jokes_invalid():
