@@ -17,6 +17,7 @@ def app():
 def client(app):
     return app.test_client()
 
+
 @pytest.fixture
 def seed_user(app):
     with app.app_context():
@@ -26,6 +27,7 @@ def seed_user(app):
         _db.session.commit()
         return user
 
+
 @pytest.fixture
 def seed_joke(app, seed_user):
     with app.app_context():
@@ -34,6 +36,7 @@ def seed_joke(app, seed_user):
         _db.session.commit()
         return joke
 
+
 @pytest.fixture
 def authenticated_client(client, seed_user, seed_joke):
     client.post(
@@ -41,6 +44,7 @@ def authenticated_client(client, seed_user, seed_joke):
         json={'username': 'alice', 'password': 'correctpassword'}
     )
     return client
+
 
 @pytest.fixture
 def sample_joke(app):
