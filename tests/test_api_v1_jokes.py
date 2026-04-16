@@ -30,6 +30,7 @@ def test_api_v1_count_route_returns_json(client):
     assert "data" in body
     assert "count" in body["data"]
 
+
 def test_get_jokes_requires_auth(client):
     """
     GIVEN an unauthenticated client
@@ -41,6 +42,7 @@ def test_get_jokes_requires_auth(client):
     response = client.get('/api/v1/jokes')
     assert response.status_code == 401
 
+
 def test_get_jokes_returns_200(authenticated_client):
     """
     GIVEN an authenticated user who has submitted a joke
@@ -51,6 +53,7 @@ def test_get_jokes_returns_200(authenticated_client):
     """
     response = authenticated_client.get('/api/v1/jokes')
     assert response.status_code == 200
+
 
 def test_get_jokes_returns_envelope(authenticated_client):
     """
@@ -66,6 +69,7 @@ def test_get_jokes_returns_envelope(authenticated_client):
     assert body["status"] == "ok"
     assert isinstance(body["data"]["jokes"], list)
 
+
 def test_get_jokes_fields_are_filtered(authenticated_client, sample_joke):
     response = authenticated_client.get('/api/v1/jokes')
     body = response.get_json()
@@ -73,6 +77,7 @@ def test_get_jokes_fields_are_filtered(authenticated_client, sample_joke):
     assert isinstance(body["data"]["jokes"], list)
     for joke in body["data"]["jokes"]:
         assert set(joke.keys()) == {"id", "text", "author"}
+
 
 def test_get_jokes_wrong_method_returns_405(authenticated_client):
     """
@@ -84,6 +89,7 @@ def test_get_jokes_wrong_method_returns_405(authenticated_client):
     """
     response = authenticated_client.delete('/api/v1/jokes')
     assert response.status_code == 405
+
 
 def test_get_jokes_without_submission_returns_403(client, seed_user):
     """
