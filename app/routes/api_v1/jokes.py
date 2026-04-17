@@ -1,4 +1,5 @@
 from flask import jsonify, current_app
+from flask_login import login_required, current_user
 
 from app.models import Joke
 from . import api_v1_bp
@@ -35,8 +36,19 @@ def get_joke_count():
 
 
 @api_v1_bp.route('/jokes', methods=['GET'])
+@login_required
 def get_jokes():
     """Return all jokes with only the fields the frontend needs."""
+    has_submitted = Joke.query.filter_by(submitted_by=current_user.id).count() > 0
+
+    if not has_submitted:
+        return jsonify({
+            "error": {
+                "code": "HAS_NOT_SUBMITTED",
+                "message": "Submit a joke before browsing. Leave a penny, take a penny."
+            }
+        }), 403
+
     try:
         jokes = Joke.query.all()
 

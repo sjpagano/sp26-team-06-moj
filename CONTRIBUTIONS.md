@@ -393,7 +393,7 @@ and requiring authentication for all rating endpoints.
 
 # ICEX 8: The Minutes of the Ministry
 * **Date:** 2026-04-02
-* **Team Members Present:** ``@aidtison` (Aidan), `@pp31` (Pratik), `@tiffyou` (Tiffany), `@sjpagano` (Sam), `@patelprr (Prakruti)
+* **Team Members Present:** `@aidtison` (Aidan), `@pp31` (Pratik), `@tiffyou` (Tiffany), `@sjpagano` (Sam), `@patelprr (Prakruti)
 * **Roles:**
     * Repo Admin: `@pp31`
     * Process Lead: `@tiffyou`
@@ -449,7 +449,7 @@ and requiring authentication for all rating endpoints.
 * **Roles:**
     * Repo Admin: `@sjpagano`
     * Process Lead: `@patelprr`
-    * Dev Lead: `@pp31`, `@aiditison'
+    * Dev Lead: `@pp31`, `@aiditison`
     * QA Sentinel: `@tiffyou`
 * **Summary of Work:**
 The team implemented the new API endpoint `GET /api/v1/jokes/count` to return the total number of jokes in the database. We added proper API documentation, structured logging, error handling, and test cases to ensure correctness and consistency.
@@ -573,3 +573,37 @@ Using a whitelist ensures that only trusted origins like our React frontend can 
 
 * **Did `docs/api.md` match the actual response?**  
 Yes, the API responses match the documented contract. The `GET /api/v1/jokes` endpoint returns a JSON envelope with `data` and `status`, and each joke contains exactly `id`, `text`, and `author`. The `GET /api/v1/jokes/count` endpoint correctly returns `data.count`. Initially, both endpoints returned a 500 error due to missing database tables and data, but after initializing the database and seeding test data, both endpoints now return 200 OK with the expected structure.
+
+
+# ICEX 12: The Ministry Opens Its Doors
+* **Date:** 2026-04-16
+* **Team Members Present:** `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
+* **Roles:**
+    * Repo Admin: `@tiffyou`
+    * Process Lead: `@aidtison`
+    * Dev Lead: `@pp31`
+    * QA Sentinel: `@patelprr`
+* **Summary of Work:** Implemented JSON authentication endpoints (register, login, logout, me), enforced authentication and the “take a penny”
+rule on GET /api/v1/jokes, updated API documentation, and validated all endpoints against the contract using curl.
+
+### Timing Report
+* **Start time:** 3:15 PM
+* **End time:** 11:11 PM
+* **Total elapsed:** 476 Minutes
+* **Biggest time sink:** Debugging authentication requests in PowerShell (JSON formatting and encoding issues) and verifying session cookie behavior.
+* **Comfort level with React after this ICEX:** 3
+
+### The Breaking Change
+* **What changed** `GET /api/v1/jokes` now requires authentication and returns a `403 HAS_NOT_SUBMITTED` error if the user has not submitted a `joke`, instead of being publicly accessible.
+* **Why did it change?** In ICEX 11, the API had no session-based authentication, so it could not identify users or enforce user-specific rules. ICEX 12 introduces Flask-Login for API routes, enabling authentication and per-user logic.
+* **If this were a public API** We would introduce versioning (e.g., /api/v2/jokes) to preserve the original public endpoint while adding the new authenticated version, preventing breaking existing clients that depend on the ICEX 11 contract.
+
+### Policy vs. Mechanism
+* **Where is the "take a penny" rule enforced?** In `routes/api_v1/jokes.py` inside the `GET /api/v1/jokes route`, where it checks whether the current user has submitted a joke and returns a `403 HAS_NOT_SUBMITTED` error if not.
+* **Where is the "take a penny" rule communicated to the user?** In `App.jsx`, where the UI displays a message such as “Submit your first joke to unlock the archive” when `currentUser.has_submitted` is false.
+* **Why do both exist?** The backend enforces the rule to ensure it cannot be bypassed, while the frontend communicates it to the user for clarity. Without backend enforcement, users could bypass the restriction by directly calling the API.
+
+### Session Cookie Verification
+* **Open DevTools → Application → Cookies.** What is the name of the session cookie Flask set? What domain is it scoped to?  
+`session` and localhost (127.0.0.1)
+* **What happens if you open a private/incognito window** The login form appears because session cookies are not shared with the normal browser session, so the user is not authenticated and must log in again.

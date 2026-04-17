@@ -19,17 +19,30 @@ def client(app):
 
 
 @pytest.fixture
-def authenticated_client(client, app):
+def seed_user(app):
     with app.app_context():
-        user = User(username='testuser')
-        user.set_password('testpass')
+        user = User(username='alice')
+        user.set_password('correctpassword')
         _db.session.add(user)
         _db.session.commit()
+        return user
 
-    client.post('/login', json={
-        'username': 'testuser',
-        'password': 'testpass'
-    })
+
+@pytest.fixture
+def seed_joke(app, seed_user):
+    with app.app_context():
+        joke = Joke(text="Test joke", author=seed_user)
+        _db.session.add(joke)
+        _db.session.commit()
+        return joke
+
+
+@pytest.fixture
+def authenticated_client(client, seed_user, seed_joke):
+    client.post(
+        '/api/v1/auth/login',
+        json={'username': 'alice', 'password': 'correctpassword'}
+    )
     return client
 
 
