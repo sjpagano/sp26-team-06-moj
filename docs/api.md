@@ -138,7 +138,9 @@ Logs in a user and creates a session.
 {
   "data": {
     "user": {
-      "username": "alice"
+      "id": 2,
+      "username": "alice",
+      "role": "joke-teller"
     }
   },
   "status": "ok"
@@ -198,7 +200,9 @@ Returns the currently authenticated user.
 {
   "data": {
     "user": {
+      "id": 2,
       "username": "alice",
+      "role": "joke-teller",
       "has_submitted": true
     }
   },
