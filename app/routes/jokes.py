@@ -1,8 +1,6 @@
 from flask import Blueprint, request, jsonify, current_app
 from flask_login import current_user
-
 from app.models import db, Joke
-
 
 jokes_bp = Blueprint('jokes', __name__)
 
