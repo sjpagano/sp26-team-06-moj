@@ -72,7 +72,7 @@ Returns a list of jokes. Requires authentication and enforces the “take a penn
 
 ### Change Log
 
-ICEX 12: Changed from public to authenticated. Added “take a penny” enforcement.
+ICEX 12: Changed from public to authenticated. Added ‘take a penny’
 
 -----
 
