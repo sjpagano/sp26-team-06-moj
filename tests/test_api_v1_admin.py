@@ -10,6 +10,7 @@ def test_non_admin_gets_403_on_admin_jokes(regular_client):
     assert response.status_code == 403
     assert response.get_json()['error']['code'] == 'FORBIDDEN'
 
+
 def test_non_admin_gets_403_on_delete(regular_client, sample_jokes):
     """
     GIVEN a logged-in user with role 'user'
@@ -21,6 +22,7 @@ def test_non_admin_gets_403_on_delete(regular_client, sample_jokes):
     response = regular_client.delete(f'/api/v1/admin/jokes/{sample_jokes[0].id}')
     assert response.status_code == 403
 
+
 def test_unauthenticated_gets_401_on_admin_route(client):
     """
     GIVEN an unauthenticated client (no session)
@@ -31,6 +33,7 @@ def test_unauthenticated_gets_401_on_admin_route(client):
     """
     response = client.get('/api/v1/admin/jokes')
     assert response.status_code == 401
+
 
 def test_admin_get_all_jokes(admin_client, sample_jokes):
     """
@@ -44,6 +47,7 @@ def test_admin_get_all_jokes(admin_client, sample_jokes):
     assert response.status_code == 200
     jokes = response.get_json()['data']['jokes']
     assert len(jokes) == 3
+
 
 def test_admin_get_flagged_only(admin_client, sample_jokes):
     """
@@ -59,6 +63,7 @@ def test_admin_get_flagged_only(admin_client, sample_jokes):
     assert len(jokes) == 1
     assert jokes[0]['flagged'] is True
 
+
 def test_admin_delete_joke(admin_client, sample_jokes):
     """
     GIVEN an admin user and a joke with a known id
@@ -70,10 +75,11 @@ def test_admin_delete_joke(admin_client, sample_jokes):
     joke_id = sample_jokes[0].id
     response = admin_client.delete(f'/api/v1/admin/jokes/{joke_id}')
     assert response.status_code == 204
-    # Confirm it's gone
+
     follow_up = admin_client.get('/api/v1/admin/jokes')
     ids = [j['id'] for j in follow_up.get_json()['data']['jokes']]
     assert joke_id not in ids
+
 
 def test_admin_flag_joke_toggles(admin_client, sample_jokes):
     """
@@ -83,14 +89,18 @@ def test_admin_flag_joke_toggles(admin_client, sample_jokes):
 
     Level: HAPPY PATH
     """
-    joke_id = sample_jokes[0].id  # unflagged
-    # Flag it
-    res1 = admin_client.patch(f'/api/v1/admin/jokes/{joke_id}/flag',
-                               json={'flagged': True})
+    joke_id = sample_jokes[0].id
+
+    res1 = admin_client.patch(
+        f'/api/v1/admin/jokes/{joke_id}/flag',
+        json={'flagged': True}
+    )
     assert res1.status_code == 200
     assert res1.get_json()['data']['joke']['flagged'] is True
-    # Unflag it
-    res2 = admin_client.patch(f'/api/v1/admin/jokes/{joke_id}/flag',
-                               json={'flagged': False})
+
+    res2 = admin_client.patch(
+        f'/api/v1/admin/jokes/{joke_id}/flag',
+        json={'flagged': False}
+    )
     assert res2.status_code == 200
     assert res2.get_json()['data']['joke']['flagged'] is False
