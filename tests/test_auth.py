@@ -24,7 +24,7 @@ def test_register_new_user(client, app):
     with app.app_context():
         user = User.query.filter_by(username='newuser').first()
         assert user is not None
-        assert user.role == 'joke-teller'
+        assert user.role == 'user'
 
 
 # ----------------------------
