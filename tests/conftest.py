@@ -101,9 +101,9 @@ def regular_client(client, regular_user):
 @pytest.fixture
 def sample_jokes(app, admin_user):
     with app.app_context():
-        j1 = Joke(text='joke1', user_id=admin_user.id, flagged=False)
-        j2 = Joke(text='joke2', user_id=admin_user.id, flagged=True)
-        j3 = Joke(text='joke3', user_id=admin_user.id, flagged=False)
+        j1 = Joke(text='joke1', submitted_by=admin_user.id, flagged=False)
+        j2 = Joke(text='joke2', submitted_by=admin_user.id, flagged=True)
+        j3 = Joke(text='joke3', submitted_by=admin_user.id, flagged=False)
         _db.session.add_all([j1, j2, j3])
         _db.session.commit()
         yield [j1, j2, j3]
