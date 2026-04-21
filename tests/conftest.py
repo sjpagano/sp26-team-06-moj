@@ -55,7 +55,6 @@ def sample_joke(app):
         return joke
 
 
-
 # --- ICEX 13 ADMIN FIXTURES ---
 
 @pytest.fixture
@@ -107,6 +106,7 @@ def sample_jokes(app, admin_user):
         _db.session.add_all([j1, j2, j3])
         _db.session.commit()
         yield [j1, j2, j3]
+
 
 @pytest.fixture
 def auth_headers(client, seed_user):
