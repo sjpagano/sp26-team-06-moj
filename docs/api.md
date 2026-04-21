@@ -33,7 +33,8 @@ Returns the total number of jokes in the database.
 
 ## GET /api/v1/jokes
 
-Returns a list of jokes. Requires authentication and enforces the “take a penny” rule.
+Returns a list of jokes. Requires authentication and enforces the “take a penny” rule.  
+Flagged jokes (flagged=true) are hidden from regular users.
 
 ---
 
@@ -140,12 +141,16 @@ Logs in a user and creates a session.
     "user": {
       "id": 2,
       "username": "alice",
-      "role": "joke-teller"
+      "role": "user"
     }
   },
   "status": "ok"
 }
 ```
+```markdown
+**Note:** The `role` field will be either `"user"` or `"admin"` depending on the user's permissions.
+```
+
 ### Error Responses
 
 | Code              | HTTP Status | Desc.                         |
@@ -214,4 +219,220 @@ Returns the currently authenticated user.
 | Code              | HTTP Status | Desc.                         |
 | ----------------- | ----------- | ----------------------------- |
 | UNAUTHORIZED      | 401         | User is not authenticated     |
+
+-----
+
+## GET /api/v1/admin/jokes
+
+Returns all jokes. Admin-only endpoint. Supports optional filtering by flagged status.
+
+---
+
+### Request
+- **Method:** GET
+- **Authentication:** Required (Admin only — requires role == 'admin')
+- **Query Parameters:**
+  - `flagged=true` (optional) — returns only flagged jokes
+- **Request Body:** None
+
+---
+
+### Success Response (200 OK)
+
+```json
+{
+  "data": {
+    "jokes": [
+      {
+        "id": 1,
+        "text": "Example joke",
+        "author": "username",
+        "flagged": false,
+        "ai_rating": null
+      }
+    ]
+  },
+  "status": "ok"
+}
+```
+
+### Error Responses
+
+| Code           | HTTP Status | Desc.                    |
+| -------------- | ----------- | ------------------------ |
+| UNAUTHORIZED   | 401         | User is not logged in    |
+| FORBIDDEN      | 403         | User is not an admin     |
+| INTERNAL_ERROR | 500         | Unable to retrieve jokes |
+
+-----
+
+## DELETE `/api/v1/admin/jokes/<id>`
+
+Deletes a joke permanently. Admin-only endpoint.
+
+---
+
+### Request
+- **Method:** DELETE
+- **Authentication:** Required (Admin only — requires role == 'admin')
+- **Request Body:** None
+
+---
+
+### Success Response (204 No Content)
+
+(No response body)
+
+### Error Responses
+
+| Code         | HTTP Status | Desc.                  |
+| ------------ | ----------- | ---------------------- |
+| UNAUTHORIZED | 401         | User is not logged in  |
+| FORBIDDEN    | 403         | User is not an admin   |
+| NOT_FOUND    | 404         | Joke not found         |
+
+-----
+
+## PATCH `/api/v1/admin/jokes/<id>/flag`
+
+Flags or unflags a joke. Admin-only endpoint.
+
+---
+
+### Request
+- **Method:** PATCH
+- **Authentication:** Required (Admin only — requires role == 'admin')
+- **Request Body:**
+```json
+{
+  "flagged": true
+}
+```
+
+---
+
+### Success Response (200 OK)
+
+```json
+{
+  "data": {
+    "joke": {
+      "id": 1,
+      "flagged": true
+    }
+  },
+  "status": "ok"
+}
+```
+
+### Error Responses
+
+| Code              | HTTP Status | Desc.                              |
+| ----------------- | ----------- | ---------------------------------- |
+| UNAUTHORIZED      | 401         | User is not logged in              |
+| FORBIDDEN         | 403         | User is not an admin               |
+| NOT_FOUND         | 404         | Joke not found                     |
+| VALIDATION_ERROR  | 422         | Missing or invalid 'flagged' field |
+
+-----
+
+## GET /api/v1/admin/users
+
+Returns all users with their roles and joke counts. Admin-only endpoint.
+
+---
+
+### Request
+- **Method:** GET
+- **Authentication:** Required (Admin only — requires role == 'admin')
+- **Request Body:** None
+
+---
+
+### Success Response (200 OK)
+
+```json
+{
+  "data": {
+    "users": [
+      {
+        "id": 1,
+        "username": "alice",
+        "role": "admin",
+        "joke_count": 3
+      }
+    ]
+  },
+  "status": "ok"
+}
+```
+
+### Error Responses
+
+| Code         | HTTP Status | Desc.                          |
+| ------------ | ----------- | ------------------------------ |
+| UNAUTHORIZED | 401         | User is not logged in          |
+| FORBIDDEN    | 403         | User is not an admin           |
+
+-----
+
+## PATCH `/api/v1/admin/users/<id>/role`
+
+Updates a user's role. Admin-only endpoint.
+
+---
+
+### Request
+- **Method:** PATCH
+- **Authentication:** Required (Admin only — requires role == 'admin')
+- **Request Body:**
+```json
+{
+  "role": "admin"
+}
+```
+
+---
+
+### Success Response (200 OK)
+
+```json
+{
+  "data": {
+    "user": {
+      "id": 1,
+      "username": "alice",
+      "role": "admin"
+    }
+  },
+  "status": "ok"
+}
+```
+
+### Error Responses
+
+| Code              | HTTP Status | Desc.                          |
+| ----------------- | ----------- | ------------------------------ |
+| UNAUTHORIZED      | 401         | User is not logged in          |
+| FORBIDDEN         | 403         | User is not an admin           |
+| NOT_FOUND         | 404         | User not found                 |
+| VALIDATION_ERROR  | 422         | Invalid role value             |
+
+-----
+
+## Data Model
+
+### Joke
+
+- **flagged** (boolean, default: false)  
+  Indicates whether a joke has been flagged for moderation.  
+  Flagged jokes are hidden from regular users but visible to admins.
+
+---
+
+### User
+
+- **role** (string: 'user' | 'admin', default: 'user')  
+  Determines access to admin endpoints.  
+  Enforced by the @admin_required decorator.
 
