@@ -8,7 +8,7 @@ def test_register_new_user(client, app):
     """
     GIVEN a valid username and password
     WHEN a POST request is made to /register
-    THEN a new user is created with default role 'joke-teller'
+    THEN a new user is created with default role 'user'
     Level: HAPPY PATH
     """
     response = client.post('/register', json={
@@ -20,7 +20,6 @@ def test_register_new_user(client, app):
     data = response.get_json()
     assert data['username'] == 'newuser'
 
-    # Verify user exists in DB with correct role
     with app.app_context():
         user = User.query.filter_by(username='newuser').first()
         assert user is not None
@@ -70,9 +69,9 @@ def test_login_missing_fields(client):
 # ----------------------------
 # ERROR CASE (NON-ADMIN USER)
 # ----------------------------
-def test_admin_route_as_joke_teller_forbidden(authenticated_client):
+def test_admin_route_as_regular_user_forbidden(authenticated_client):
     """
-    GIVEN a logged-in user with role 'joke-teller'
+    GIVEN a logged-in user with role 'user'
     WHEN a GET request is made to /admin/users
     THEN the response should be 403 Forbidden
     Level: ERROR CASE
@@ -95,6 +94,4 @@ def test_admin_route_without_login_unauthorized(client):
     Level: ERROR CASE
     """
     response = client.get('/admin/users')
-
-    # THIS TEST SHOULD FAIL UNTIL YOU FIX THE PLANTED BUG
     assert response.status_code == 401
