@@ -646,7 +646,7 @@ rule on GET /api/v1/jokes, updated API documentation, and validated all endpoint
 
 ### Timing Report
 * **Start time:** 3:05 PM
-* **End time:** [Clock time when DoD check completed]
-* **Total elapsed:** [Minutes]
-* **Biggest time sink:** [What took the longest? Node install, typing the components, understanding JSX, debugging a syntax error, something else?]
-* **Comfort level with React after this ICEX:** [1–5 scale, where 1 = "completely lost" and 5 = "I could build another component from scratch"]
+* **End time:** 11:05 PM
+* **Total elapsed:** 480 Minutes
+* **Biggest time sink:** Debugging endpoint behavior and ensuring correct status codes (401 vs 403), as well as aligning implementation with documentation.
+* **Comfort level with React after this ICEX:** 3
