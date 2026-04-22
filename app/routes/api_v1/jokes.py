@@ -38,7 +38,7 @@ def get_joke_count():
 @api_v1_bp.route('/jokes', methods=['GET'])
 @login_required
 def get_jokes():
-    """Return all jokes with only the fields the frontend needs."""
+    """Return all unflagged jokes with only the fields the frontend needs."""
     has_submitted = Joke.query.filter_by(submitted_by=current_user.id).count() > 0
 
     if not has_submitted:
@@ -50,7 +50,7 @@ def get_jokes():
         }), 403
 
     try:
-        jokes = Joke.query.all()
+        jokes = Joke.query.filter_by(flagged=False).all()
 
         current_app.logger.info(
             "Jokes list requested",

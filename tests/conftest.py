@@ -53,3 +53,65 @@ def sample_joke(app):
         _db.session.add(joke)
         _db.session.commit()
         return joke
+
+
+# --- ICEX 13 ADMIN FIXTURES ---
+
+@pytest.fixture
+def admin_user(app):
+    with app.app_context():
+        user = User(username='admin_alice', role='admin')
+        user.set_password('adminpass123')
+        _db.session.add(user)
+        _db.session.commit()
+        yield user
+        _db.session.rollback()
+
+
+@pytest.fixture
+def regular_user(app):
+    with app.app_context():
+        user = User(username='regular_bob', role='user')
+        user.set_password('userpass123')
+        _db.session.add(user)
+        _db.session.commit()
+        yield user
+        _db.session.rollback()
+
+
+@pytest.fixture
+def admin_client(client, admin_user):
+    client.post(
+        '/api/v1/auth/login',
+        json={'username': 'admin_alice', 'password': 'adminpass123'}
+    )
+    return client
+
+
+@pytest.fixture
+def regular_client(client, regular_user):
+    client.post(
+        '/api/v1/auth/login',
+        json={'username': 'regular_bob', 'password': 'userpass123'}
+    )
+    return client
+
+
+@pytest.fixture
+def sample_jokes(app, admin_user):
+    with app.app_context():
+        j1 = Joke(text='joke1', submitted_by=admin_user.id, flagged=False)
+        j2 = Joke(text='joke2', submitted_by=admin_user.id, flagged=True)
+        j3 = Joke(text='joke3', submitted_by=admin_user.id, flagged=False)
+        _db.session.add_all([j1, j2, j3])
+        _db.session.commit()
+        yield [j1, j2, j3]
+
+
+@pytest.fixture
+def auth_headers(client, seed_user):
+    client.post(
+        '/api/v1/auth/login',
+        json={'username': 'alice', 'password': 'correctpassword'}
+    )
+    return {'Content-Type': 'application/json'}

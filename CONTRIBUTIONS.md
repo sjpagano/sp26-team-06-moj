@@ -520,7 +520,7 @@ Only the `App.jsx` file would need to change when replacing the hardcoded `JOKES
 * **What does this tell you** about how the component tree is organized? In one sentence: why did the child components survive a complete data source replacement without a single edit?
 
 ### Timing Report
-* **Start time:** 3;05 
+* **Start time:** 3:05 
 * **End time:** [Clock time when DoD check completed]
 * **Total elapsed:** [Minutes]
 * **Biggest time sink:** [What took the longest? Node install, typing the components, understanding JSX, debugging a syntax error, something else?]
@@ -607,3 +607,46 @@ rule on GET /api/v1/jokes, updated API documentation, and validated all endpoint
 * **Open DevTools → Application → Cookies.** What is the name of the session cookie Flask set? What domain is it scoped to?  
 `session` and localhost (127.0.0.1)
 * **What happens if you open a private/incognito window** The login form appears because session cookies are not shared with the normal browser session, so the user is not authenticated and must log in again.
+
+
+# ICEX_MJ13 — The Ministry's Inner Circle
+* **Date:** 2026-04-21
+* **Roles:** Repo Admin: `@sjpagano`, Process Lead: `@aidtison`, Dev Lead: `@pp31` and `@patelprr`, QA Sentinel: `@tiffyou`
+* **Team Members:** `@sjpagano`, `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
+* **Summary:** During ICEX 13 we implemented a fully secured admin system using a dedicated Blueprint, a custom `@admin_required` decorator, and five admin-only endpoints for moderation and role management. We also integrated a React AdminPanel with role-based rendering and added tests to verify enforcement of RBAC. The most significant technical decision was centralizing authorization in the backend decorator, ensuring that all admin actions pass through a single, enforceable security boundary rather than relying on frontend checks.
+
+**Reflection questions:**
+
+1. `@admin_required` lives in the backend. Your `AdminPanel` only renders for admin
+   users in React. If you removed `@admin_required` but kept the frontend conditional
+   render, what would happen? How would you demonstrate the gap without modifying
+   the source code?
+
+&emsp;If `@admin_required` were removed but the frontend conditional render remained, the system would appear secure but actually be vulnerable. A non-admin user could open the browser DevTools and manually send a request such as `fetch('/api/v1/admin/jokes', { credentials: 'include' })`, and the backend would return data because no authorization check is enforced. This demonstrates that frontend guards only control visibility, not access, and highlights the gap between UX-level restrictions and actual backend security.
+
+---
+   
+
+2. The `DELETE` endpoint hard-deletes a joke. The `PATCH .../flag` endpoint soft-deletes
+   it. When would you choose soft-delete over hard-delete in a production system?
+   What does the Ministry permanently lose when an admin clicks Delete instead of Flag?
+
+&emsp;Soft-delete (flagging) is preferred in production systems when data recovery, auditing, or moderation review is important. It allows content to be hidden without permanently removing it, preserving evidence and enabling reversibility. Hard-delete permanently removes the data, meaning the Ministry loses the joke itself, its authorship, timestamps, and any moderation history. This eliminates the ability to audit decisions, restore mistakes, or analyze flagged content patterns.
+
+---
+
+3. The admin Blueprint lives in a separate file from your main API routes. How does
+   this module-level separation apply *Principle of Least Privilege* and *Separation
+   of Concerns* — not just as organizational convenience, but as a security boundary?
+   What would have to change if you moved the admin routes back into the main routes file?
+
+&emsp;Placing the admin Blueprint in a separate module enforces both Separation of Concerns and Principle of Least Privilege by isolating privileged operations from general application routes. This ensures that admin-only logic is clearly scoped and always protected by the `@admin_required` decorator, reducing the risk of accidentally exposing sensitive functionality. If admin routes were moved into the main routes file, developers would need to manually ensure each route is properly protected, increasing the likelihood of misconfiguration and weakening the security boundary.
+
+---
+
+### Timing Report
+* **Start time:** 3:05 PM
+* **End time:** 11:05 PM
+* **Total elapsed:** 480 Minutes
+* **Biggest time sink:** Debugging endpoint behavior and ensuring correct status codes (401 vs 403), as well as aligning implementation with documentation.
+* **Comfort level with React after this ICEX:** 3

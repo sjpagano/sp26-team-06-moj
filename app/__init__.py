@@ -56,6 +56,9 @@ def create_app(config=None):
     from .routes.jokes import jokes_bp
     app.register_blueprint(jokes_bp)
 
+    from .routes.api_v1.admin import admin_bp
+    app.register_blueprint(admin_bp)
+
     with app.app_context():
         db.create_all()
 

@@ -3,6 +3,7 @@ import LoginForm from './components/LoginForm';
 import RegisterForm from './components/RegisterForm';
 import JokeList from './components/JokeList';
 import JokeCount from './components/JokeCount';
+import AdminPanel from './components/AdminPanel';
 
 const API_BASE = import.meta.env.VITE_API_BASE;
 
@@ -105,6 +106,8 @@ function App() {
         Welcome, {currentUser.username}!{' '}
         <button onClick={handleLogout}>Logout</button>
       </p>
+
+      {currentUser.role === 'admin' && <AdminPanel />}
 
       <JokeCount count={count} />
 
