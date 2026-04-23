@@ -660,5 +660,15 @@ rule on GET /api/v1/jokes, updated API documentation, and validated all endpoint
     * Process Lead: `@tiffyou`
     * Dev Lead: `@aidtison` @patelprr
     * QA Sentinel: `@sjpagano`
-* **Summary of Work:** 
+* * **Summary of Work:** [1–2 sentences: what was implemented and whether CI passed]
 * **Evidence & Reflection:**
+    1. `parse_rating()` returns `None` when the LLM ignores your instructions, and the route stores `null` and returns 200 anyway. Is that the right behavior? What would you do differently if the caller *required* a rating?
+    2. The route returns 503 when Ollama is unavailable, not 500. What does each status code communicate to the client? What would a React frontend do differently with a 503 vs a 500?
+    3. The AI rating is a signal, not a gate. A joke rated 1/10 is still visible to regular users. What would need to change — in the data model, the API, and the React UI — if the Ministry decided that jokes below 3/10 should be auto-flagged? Which named principle from L14 does that policy decision engage?
+
+### Timing Report
+* **Start time:** 3:05
+* **End time:** [Clock time when DoD check completed]
+* **Total elapsed:** [Minutes]
+* **Biggest time sink:** [What took the longest? Node install, typing the components, understanding JSX, debugging a syntax error, something else?]
+* **Comfort level with React after this ICEX:** [1–5 scale, where 1 = "completely lost" and 5 = "I could build another component from scratch"]
