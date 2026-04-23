@@ -41,6 +41,7 @@ class Joke(db.Model):
         default=datetime.utcnow
     )
     flagged = db.Column(db.Boolean, nullable=False, default=False)
+    ai_rating = db.Column(db.Integer, nullable=True)
 
     def __repr__(self):
         return f'<Joke {self.id}>'
