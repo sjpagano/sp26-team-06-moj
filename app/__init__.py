@@ -65,7 +65,12 @@ def create_app(config=None):
         if not app.config.get("TESTING"):
             from app.models import Joke, User
 
-            if not Joke.query.first():
+            try:
+                has_jokes = Joke.query.first() is not None
+            except Exception:
+                has_jokes = True
+
+            if not has_jokes:
                 user = User(username="testuser")
                 user.set_password("test123")
                 db.session.add(user)
