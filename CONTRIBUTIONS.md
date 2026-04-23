@@ -650,3 +650,15 @@ rule on GET /api/v1/jokes, updated API documentation, and validated all endpoint
 * **Total elapsed:** 480 Minutes
 * **Biggest time sink:** Debugging endpoint behavior and ensuring correct status codes (401 vs 403), as well as aligning implementation with documentation.
 * **Comfort level with React after this ICEX:** 3
+
+
+# ICEX_MJ14: Hiring a Critic-in-a-Box
+* **Date:** 2026-04-23
+* **Team Members Present:** @aidtison`, `@pp31`, `@patelprr`, `@tiffyou`, @sjpagano`
+* **Roles:**
+    * Repo Admin: @pp31`
+    * Process Lead: `@tiffyou`
+    * Dev Lead: `@aidtison` @patelprr
+    * QA Sentinel: `@sjpagano`
+* **Summary of Work:** 
+* **Evidence & Reflection:**
