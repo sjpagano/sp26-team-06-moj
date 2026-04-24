@@ -1,6 +1,5 @@
 from unittest.mock import MagicMock, patch
 
-import pytest
 import requests
 
 from app.routes.api_v1.jokes import parse_rating
