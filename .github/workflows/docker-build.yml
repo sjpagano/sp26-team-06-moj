@@ -19,22 +19,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Prepare Docker config
+      - name: Prepare Docker auth config
         shell: bash
         run: |
           mkdir -p "$GITHUB_WORKSPACE/.docker"
-          echo '{"auths":{}}' > "$GITHUB_WORKSPACE/.docker/config.json"
+          AUTH=$(printf "%s:%s" "${{ github.actor }}" "${{ secrets.GITHUB_TOKEN }}" | base64 | tr -d '\n')
+          cat > "$GITHUB_WORKSPACE/.docker/config.json" <<EOF
+          {
+            "auths": {
+              "${{ env.REGISTRY }}": {
+                "auth": "$AUTH"
+              }
+            }
+          }
+          EOF
 
       - name: Verify Docker is available
         shell: bash
         run: |
           docker --version
           docker info
-
-      - name: Log in to container registry
-        shell: bash
-        run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker --config "$GITHUB_WORKSPACE/.docker" login "${{ env.REGISTRY }}" --username "${{ github.actor }}" --password-stdin
 
       - name: Build Docker image
         shell: bash
