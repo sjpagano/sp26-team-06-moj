@@ -1,43 +1,57 @@
-from flask import Blueprint, request, jsonify
-from flask_login import login_required, current_user
+from flask import Blueprint, jsonify, request
+from flask_login import current_user, login_required
 
-from app.models import db, Rating, Joke
+from app.models import Joke, Rating, db
 
-ratings_bp = Blueprint('ratings', __name__)
+ratings_bp = Blueprint("ratings", __name__)
 
 
-@ratings_bp.route('/jokes/<int:joke_id>/ratings', methods=['POST'])
+def validate_rating_payload(data):
+    required = ["funniness", "appropriateness", "originality"]
+
+    if not data or not all(field in data for field in required):
+        return "All rating fields are required."
+
+    for field in required:
+        value = data[field]
+        if not isinstance(value, int) or value < 1 or value > 5:
+            return "Each axis must be an integer between 1 and 5."
+
+    return None
+
+
+def rating_to_dict(rating):
+    return {
+        "id": rating.id,
+        "joke_id": rating.joke_id,
+        "funniness": rating.funniness,
+        "appropriateness": rating.appropriateness,
+        "originality": rating.originality
+    }
+
+
+@ratings_bp.route("/jokes/<int:joke_id>/ratings", methods=["POST"])
 @login_required
 def create_rating(joke_id):
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
 
     joke = Joke.query.get(joke_id)
     if not joke:
         return jsonify({
             "error": {
                 "code": "NOT_FOUND",
-                "message": "Joke not found"
+                "message": "Joke not found."
             }
         }), 404
 
-    required = ["funniness", "appropriateness", "originality"]
-    if not data or not all(field in data for field in required):
+    validation_error = validate_rating_payload(data)
+    if validation_error:
         return jsonify({
             "error": {
                 "code": "VALIDATION_ERROR",
-                "message": "All rating fields are required"
+                "message": validation_error
             }
         }), 400
-
-    for field in required:
-        value = data[field]
-        if not isinstance(value, int) or value < 1 or value > 5:
-            return jsonify({
-                "error": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Each axis must be an integer between 1 and 5."
-                }
-            }), 400
 
     existing = Rating.query.filter_by(
         user_id=current_user.id,
@@ -64,18 +78,12 @@ def create_rating(joke_id):
     db.session.commit()
 
     return jsonify({
-        "data": {
-            "id": rating.id,
-            "joke_id": rating.joke_id,
-            "funniness": rating.funniness,
-            "appropriateness": rating.appropriateness,
-            "originality": rating.originality
-        },
+        "data": rating_to_dict(rating),
         "status": "ok"
     }), 201
 
 
-@ratings_bp.route('/jokes/<int:joke_id>/ratings/me', methods=['GET'])
+@ratings_bp.route("/jokes/<int:joke_id>/ratings/me", methods=["GET"])
 @login_required
 def get_my_rating(joke_id):
     rating = Rating.query.filter_by(
@@ -87,17 +95,50 @@ def get_my_rating(joke_id):
         return jsonify({
             "error": {
                 "code": "NOT_FOUND",
-                "message": "Rating not found"
+                "message": "Rating not found."
             }
         }), 404
 
     return jsonify({
-        "data": {
-            "id": rating.id,
-            "joke_id": rating.joke_id,
-            "funniness": rating.funniness,
-            "appropriateness": rating.appropriateness,
-            "originality": rating.originality
-        },
+        "data": rating_to_dict(rating),
+        "status": "ok"
+    }), 200
+
+
+@ratings_bp.route("/jokes/<int:joke_id>/ratings/me", methods=["PUT"])
+@login_required
+def update_my_rating(joke_id):
+    data = request.get_json(silent=True) or {}
+
+    rating = Rating.query.filter_by(
+        user_id=current_user.id,
+        joke_id=joke_id
+    ).first()
+
+    if not rating:
+        return jsonify({
+            "error": {
+                "code": "NOT_FOUND",
+                "message": "Rating not found."
+            }
+        }), 404
+
+    validation_error = validate_rating_payload(data)
+    if validation_error:
+        return jsonify({
+            "error": {
+                "code": "VALIDATION_ERROR",
+                "message": validation_error
+            }
+        }), 400
+
+    rating.funniness = data["funniness"]
+    rating.appropriateness = data["appropriateness"]
+    rating.originality = data["originality"]
+
+    db.session.commit()
+
+    return jsonify({
+        "data": rating_to_dict(rating),
         "status": "ok"
     }), 200
