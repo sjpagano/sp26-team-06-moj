@@ -7,7 +7,6 @@ on:
 env:
   REGISTRY: github.iu.edu
   IMAGE_NAME: ${{ github.repository }}/backend
-  DOCKER_CONFIG: ${{ github.workspace }}/.docker
 
 jobs:
   build-and-push:
@@ -22,7 +21,9 @@ jobs:
 
       - name: Prepare Docker config
         shell: bash
-        run: mkdir -p "$DOCKER_CONFIG"
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.docker"
+          echo '{"auths":{}}' > "$GITHUB_WORKSPACE/.docker/config.json"
 
       - name: Verify Docker is available
         shell: bash
@@ -33,15 +34,15 @@ jobs:
       - name: Log in to container registry
         shell: bash
         run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login "${{ env.REGISTRY }}" --username "${{ github.actor }}" --password-stdin
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker --config "$GITHUB_WORKSPACE/.docker" login "${{ env.REGISTRY }}" --username "${{ github.actor }}" --password-stdin
 
       - name: Build Docker image
         shell: bash
         run: |
-          docker build -f backend/Dockerfile -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" .
+          docker --config "$GITHUB_WORKSPACE/.docker" build -f backend/Dockerfile -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" .
 
       - name: Push Docker images
         shell: bash
         run: |
-          docker push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest"
-          docker push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+          docker --config "$GITHUB_WORKSPACE/.docker" push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest"
+          docker --config "$GITHUB_WORKSPACE/.docker" push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
