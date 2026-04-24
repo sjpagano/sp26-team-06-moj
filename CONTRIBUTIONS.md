@@ -680,3 +680,11 @@ If the system were modified so that jokes receiving a rating below 3 were automa
 During development, we encountered a migration failure caused by SQLite’s restriction that prevents adding a NOT NULL column without a default value to an existing table. The initial attempt to define the flagged column as non-nullable resulted in a migration error. The issue was resolved by modifying the column definition to include a server-side default value using server_default="0", which allowed existing rows to satisfy the constraint. This adjustment ensured the migration could proceed successfully while preserving data integrity and maintaining the NOT NULL requirement.
 
 * **Comfort level with React after this ICEX:** 4
+
+
+# W14 Extension — GHCR Image Push
+* **Date:** 2026-04-24
+* **Team Members:**  `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`, @sjpagano`
+* **Image:** github.iu.edu/csci-p465-p565/sp26-team-06-moj/backend:latest
+* **Summary:** The workflow builds the Flask backend Docker image and pushes it to GitHub Container Registry on every push to main.
+* **Design note:** The workflow pushes `:latest` for easy access to the newest build and `:<SHA>` for reproducible deployments tied to a specific commit.
