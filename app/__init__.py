@@ -1,7 +1,7 @@
 from flask import Flask, jsonify
+from flask_cors import CORS
 from flask_login import LoginManager
 from flask_migrate import Migrate
-from flask_cors import CORS
 
 from .extensions import db
 from logging_config import configure_logging
@@ -31,8 +31,8 @@ def create_app(config=None):
         methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"]
     )
 
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///moj.db'
-    app.config['SECRET_KEY'] = 'dev-secret-key'
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///moj.db"
+    app.config["SECRET_KEY"] = "dev-secret-key"
 
     if config and isinstance(config, dict):
         app.config.update(config)
@@ -50,14 +50,17 @@ def create_app(config=None):
     from .routes.api_v1.auth import api_v1_auth_bp
     app.register_blueprint(api_v1_auth_bp)
 
+    from .routes.api_v1.admin import admin_bp
+    app.register_blueprint(admin_bp)
+
     from .routes.auth import auth_bp
     app.register_blueprint(auth_bp)
 
+    from .routes.ratings import ratings_bp
+    app.register_blueprint(ratings_bp)
+
     from .routes.jokes import jokes_bp
     app.register_blueprint(jokes_bp)
-
-    from .routes.api_v1.admin import admin_bp
-    app.register_blueprint(admin_bp)
 
     with app.app_context():
         db.create_all()
