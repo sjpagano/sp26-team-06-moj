@@ -55,7 +55,8 @@ Flagged jokes (flagged=true) are hidden from regular users.
       {
         "id": 1,
         "text": "Example joke",
-        "author": "username"
+        "author": "username",
+         "ai_rating": null
       }
     ]
   },
@@ -188,7 +189,42 @@ Logs out the current user and clears the session.
 | UNAUTHORIZED      | 401         | User is not authenticated     |
 
 -----
+## POST /api/v1/jokes/<id>/rate
 
+Triggers an AI-generated rating for a joke using Ollama.
+
+---
+
+### Request
+- **Method:** POST
+- **Authentication:** Required (session cookie)
+- **Request Body:** None
+
+---
+
+### Success Response (200 OK)
+
+```json
+{
+  "data": {
+    "joke_id": 1,
+    "ai_rating": 7
+  },
+  "status": "ok"
+}
+### Error Responses
+
+| Code                | HTTP Status | Desc.                            |
+|---------------------|------------|----------------------------------|
+| OLLAMA_UNAVAILABLE  | 503        | AI rating service is unavailable |
+
+---
+
+### Notes
+
+- `ai_rating` may be `null` if no valid number is parsed from the AI response.
+
+-----
 ## GET /api/v1/auth/me
 
 Returns the currently authenticated user.
@@ -198,7 +234,6 @@ Returns the currently authenticated user.
 - Authentication: Required (session cookie)
 - Request Body: None
 
----
 
 ### Success Response (200 OK)
 ```json
@@ -427,7 +462,9 @@ Updates a user's role. Admin-only endpoint.
 - **flagged** (boolean, default: false)  
   Indicates whether a joke has been flagged for moderation.  
   Flagged jokes are hidden from regular users but visible to admins.
-
+- **ai_rating** (integer, nullable)  
+  AI-generated rating from 1–10. May be null if parsing fails.  
+  *(Added in ICEX 14)*
 ---
 
 ### User

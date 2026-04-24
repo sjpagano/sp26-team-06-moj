@@ -12,7 +12,12 @@ class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     password_hash = db.Column(db.String(256), nullable=False)
-    role = db.Column(db.String(20), nullable=False, default='user')
+    role = db.Column(
+        db.String(20),
+        nullable=False,
+        default='user',
+        server_default='user'
+    )
     jokes = db.relationship('Joke', backref='author', lazy=True)
 
     def set_password(self, password):
@@ -40,7 +45,13 @@ class Joke(db.Model):
         nullable=False,
         default=datetime.utcnow
     )
-    flagged = db.Column(db.Boolean, nullable=False, default=False)
+    flagged = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False,
+        server_default='0'
+    )
+    ai_rating = db.Column(db.Integer, nullable=True)
 
     def __repr__(self):
         return f'<Joke {self.id}>'
@@ -65,3 +76,6 @@ class Rating(db.Model):
         default=datetime.utcnow,
         onupdate=datetime.utcnow
     )
+
+    def __repr__(self):
+        return f'<Rating {self.id}>'

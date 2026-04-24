@@ -83,9 +83,11 @@ function AdminPanel() {
             <th>Text</th>
             <th>Author</th>
             <th>Flagged</th>
+            <th>AI Rating</th>
             <th>Actions</th>
           </tr>
         </thead>
+
         <tbody>
           {jokes.map((joke) => (
             <tr
@@ -96,10 +98,18 @@ function AdminPanel() {
               <td>{joke.text}</td>
               <td>{joke.author}</td>
               <td>{joke.flagged ? '🚩' : '—'}</td>
+
+              <td>
+                {joke.ai_rating !== null
+                  ? `⭐ ${joke.ai_rating}/10`
+                  : '—'}
+              </td>
+
               <td>
                 <button onClick={() => handleFlag(joke.id, joke.flagged)}>
                   {joke.flagged ? 'Unflag' : 'Flag'}
                 </button>
+
                 <button
                   onClick={() => handleDelete(joke.id)}
                   style={{ marginLeft: '4px', color: 'red' }}

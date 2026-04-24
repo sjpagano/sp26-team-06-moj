@@ -76,7 +76,7 @@ def test_get_jokes_fields_are_filtered(authenticated_client, sample_joke):
 
     assert isinstance(body["data"]["jokes"], list)
     for joke in body["data"]["jokes"]:
-        assert set(joke.keys()) == {"id", "text", "author"}
+        assert set(joke.keys()) == {"ai_rating", "id", "text", "author"}
 
 
 def test_get_jokes_wrong_method_returns_405(authenticated_client):

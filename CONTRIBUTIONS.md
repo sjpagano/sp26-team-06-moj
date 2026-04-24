@@ -650,3 +650,33 @@ rule on GET /api/v1/jokes, updated API documentation, and validated all endpoint
 * **Total elapsed:** 480 Minutes
 * **Biggest time sink:** Debugging endpoint behavior and ensuring correct status codes (401 vs 403), as well as aligning implementation with documentation.
 * **Comfort level with React after this ICEX:** 3
+
+
+# ICEX_MJ14: Hiring a Critic-in-a-Box
+* **Date:** 2026-04-23
+* **Team Members Present:** @aidtison`, `@pp31`, `@patelprr`, `@tiffyou`, @sjpagano`
+* **Roles:**
+    * Repo Admin: @pp31`
+    * Process Lead: `@tiffyou`
+    * Dev Lead: `@aidtison` @patelprr
+    * QA Sentinel: `@sjpagano`
+* * **Summary of Work:** [1–2 sentences: what was implemented and whether CI passed]
+* **Evidence & Reflection:**
+    1. `parse_rating()` returns `None` when the LLM ignores your instructions, and the route stores `null` and returns 200 anyway. Is that the right behavior? What would you do differently if the caller *required* a rating?
+When the parse_rating() function fails to extract a valid integer from the language model’s response, it returns None, which results in the API storing a null value for ai_rating while still returning a successful 200 response. This behavior is appropriate because the AI system is treated as a non-deterministic signal rather than a strict validator, and therefore should not cause the entire request to fail. If the system required a rating to be present, I would instead implement a retry mechanism with stricter prompting, or introduce a fallback scoring method, and potentially return a 422 error when no valid rating can be produced.
+
+    3. The route returns 503 when Ollama is unavailable, not 500. What does each status code communicate to the client? What would a React frontend do differently with a 503 vs a 500?
+The use of HTTP 503 indicates that the service is temporarily unavailable due to an external dependency failure, specifically the Ollama inference service, while the application itself remains functional. In contrast, a 500 error would indicate an internal server failure unrelated to external services. From a frontend perspective, a 503 response allows the React application to display a user-friendly message such as “AI service temporarily unavailable” and potentially offer a retry option, whereas a 500 error would be treated as an unexpected system failure and would typically result in a generic error display without retry logic.
+
+    5. The AI rating is a signal, not a gate. A joke rated 1/10 is still visible to regular users. What would need to change — in the data model, the API, and the React UI — if the Ministry decided that jokes below 3/10 should be auto-flagged? Which named principle from L14 does that policy decision engage?
+If the system were modified so that jokes receiving a rating below 3 were automatically flagged, several architectural changes would be required across the stack. In the data model, the system would need logic to automatically set flagged = True when ai_rating falls below the threshold. In the API layer, the /rate endpoint would need to incorporate moderation side effects, ensuring consistency between AI output and moderation state. In the React frontend, low-rated jokes would need to be visually distinguished or hidden from non-admin users. This design shift directly engages the L14 principle that AI outputs should be treated as advisory signals rather than authoritative control mechanisms, since over-reliance on probabilistic outputs can introduce unintended enforcement behavior.
+
+
+### Timing Report
+* **Start time:** 3:05
+* **End time:** 4:40
+* **Total elapsed:** 55 min
+* **Biggest time sink:** 
+During development, we encountered a migration failure caused by SQLite’s restriction that prevents adding a NOT NULL column without a default value to an existing table. The initial attempt to define the flagged column as non-nullable resulted in a migration error. The issue was resolved by modifying the column definition to include a server-side default value using server_default="0", which allowed existing rows to satisfy the constraint. This adjustment ensured the migration could proceed successfully while preserving data integrity and maintaining the NOT NULL requirement.
+
+* **Comfort level with React after this ICEX:** 4

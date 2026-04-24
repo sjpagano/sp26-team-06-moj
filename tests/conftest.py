@@ -47,17 +47,6 @@ def authenticated_client(client, seed_user, seed_joke):
 
 
 @pytest.fixture
-def sample_joke(app):
-    with app.app_context():
-        joke = Joke(text="Why did the chicken cross the road?")
-        _db.session.add(joke)
-        _db.session.commit()
-        return joke
-
-
-# --- ICEX 13 ADMIN FIXTURES ---
-
-@pytest.fixture
 def admin_user(app):
     with app.app_context():
         user = User(username='admin_alice', role='admin')
@@ -95,6 +84,19 @@ def regular_client(client, regular_user):
         json={'username': 'regular_bob', 'password': 'userpass123'}
     )
     return client
+
+
+@pytest.fixture
+def sample_joke(app, regular_user):
+    with app.app_context():
+        joke = Joke(
+            text="Why did the parrot join the Ministry?",
+            submitted_by=regular_user.id,
+            flagged=False
+        )
+        _db.session.add(joke)
+        _db.session.commit()
+        yield joke
 
 
 @pytest.fixture
