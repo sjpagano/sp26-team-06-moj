@@ -167,8 +167,12 @@ def rate_joke(joke_id):
     )
 
     try:
+        base_url = current_app.config.get(
+            "OLLAMA_BASE_URL",
+            "http://localhost:11434"
+        )
         resp = requests.post(
-            "http://localhost:11434/api/generate",
+            f"{base_url}/api/generate",
             json={
                 "model": "llama3.2:1b",
                 "prompt": prompt,
