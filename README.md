@@ -59,3 +59,20 @@ after the course ends. Before that date, fork or clone it to your personal
 GitHub account if you want to keep a copy of your work.
 
 **Offboard target:** end of Fall 2026 semester
+
+
+
+# Getting Started
+
+## Run the full stack
+docker compose up
+
+## Run database migrations (first time)
+docker compose exec backend flask db upgrade
+
+## Access services
+- Backend: http://localhost:5000
+- Frontend (React): http://localhost:5173
+
+## Pull Ollama model
+docker compose exec ollama ollama pull llama3.2:1b
