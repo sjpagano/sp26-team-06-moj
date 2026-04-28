@@ -76,7 +76,6 @@ def create_app(config=None):
     app.register_blueprint(jokes_bp)
 
     with app.app_context():
-        db.create_all()
 
         if not app.config.get("TESTING"):
             from app.models import Joke, User
