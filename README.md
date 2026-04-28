@@ -76,3 +76,5 @@ docker compose exec backend flask db upgrade
 
 ## Pull Ollama model
 docker compose exec ollama ollama pull llama3.2:1b
+
+Note: The `.env` file is git-ignored because it may contain sensitive or production secrets. The `.env.example` file is committed as a safe template.
