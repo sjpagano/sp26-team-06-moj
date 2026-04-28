@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_login import LoginManager
@@ -31,8 +33,19 @@ def create_app(config=None):
         methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"]
     )
 
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///moj.db"
-    app.config["SECRET_KEY"] = "dev-secret-key"
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
+        "DATABASE_URL",
+        "sqlite:///moj.db"
+    )
+    app.config["OLLAMA_BASE_URL"] = os.environ.get(
+        "OLLAMA_BASE_URL",
+        "http://localhost:11434"
+    )
+    app.config["SECRET_KEY"] = os.environ.get(
+        "SECRET_KEY",
+        "dev-secret-key"
+    )
+    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     if config and isinstance(config, dict):
         app.config.update(config)
