@@ -688,3 +688,19 @@ During development, we encountered a migration failure caused by SQLite’s rest
 * **Image:** github.iu.edu/csci-p465-p565/sp26-team-06-moj/backend:latest
 * **Summary:** The workflow builds the Flask backend Docker image and pushes it to GitHub Container Registry on every push to main.
 * **Design note:** The workflow pushes `:latest` for easy access to the newest build and `:<SHA>` for reproducible deployments tied to a specific commit.
+* 
+
+
+# ICEX_MJ15: Ministry-in-a-Box
+* **Date:** 2026-4-28
+* **Team Members Present:** `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`
+* **Roles:**
+    * Repo Admin: `@pp31`
+    * Process Lead: `@tiffyou`
+    * Dev Lead: `@patelprr`
+    * QA Sentinel: ``@aidtison`
+* **Summary of Work:** [1–2 sentences: what was containerized and whether the full stack ran]
+* **Evidence & Reflection:**
+    1. Before Docker Compose, Flask connected to Ollama at `http://localhost:11434`. Why does that URL break when Flask runs inside a container? What hostname does it use instead, and why does that name resolve?
+    2. `depends_on: db` starts the PostgreSQL container before the backend container. Teams still hit "connection refused" on first startup. Why doesn't `depends_on` guarantee the database is ready to accept connections? What is the production solution to this problem?
+    3. The compose file uses `volumes: - ./backend:/app` (a bind mount) instead of copying files at build time. What developer workflow does this enable? When would you remove the bind mount and switch to a copy-only Dockerfile — and why must you do that before deploying to production?
