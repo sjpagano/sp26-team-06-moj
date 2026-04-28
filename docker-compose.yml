@@ -15,7 +15,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     ports:
-      - "5000:5000"
+      - "5001:5000"
     environment:
       DATABASE_URL: postgresql://moj:moj_dev_password@db/moj
       SECRET_KEY: dev-secret-key-change-in-production
