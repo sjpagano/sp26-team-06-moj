@@ -699,8 +699,14 @@ During development, we encountered a migration failure caused by SQLite’s rest
     * Process Lead: `@tiffyou`
     * Dev Lead: `@patelprr`
     * QA Sentinel: ``@aidtison`
-* **Summary of Work:** [1–2 sentences: what was containerized and whether the full stack ran]
+* **Summary of Work:** Containerized the full MoJ stack using Docker Compose, replacing localhost with service names. Verified that Flask, React, PostgreSQL, and Ollama run together and support end-to-end joke submission and AI rating.
+* 
 * **Evidence & Reflection:**
     1. Before Docker Compose, Flask connected to Ollama at `http://localhost:11434`. Why does that URL break when Flask runs inside a container? What hostname does it use instead, and why does that name resolve?
-    2. `depends_on: db` starts the PostgreSQL container before the backend container. Teams still hit "connection refused" on first startup. Why doesn't `depends_on` guarantee the database is ready to accept connections? What is the production solution to this problem?
-    3. The compose file uses `volumes: - ./backend:/app` (a bind mount) instead of copying files at build time. What developer workflow does this enable? When would you remove the bind mount and switch to a copy-only Dockerfile — and why must you do that before deploying to production?
+Inside a container, `localhost` refers to that container itself, not the host machine or other containers. This breaks communication because Flask cannot reach Ollama at `localhost:11434`. Instead, it uses `http://ollama:11434`, where `ollama` is the service name defined in docker-compose.yml. Docker provides internal DNS that resolves service names to container IPs, allowing containers to communicate.
+
+    3. `depends_on: db` starts the PostgreSQL container before the backend container. Teams still hit "connection refused" on first startup. Why doesn't `depends_on` guarantee the database is ready to accept connections? What is the production solution to this problem?
+`depends_on` only ensures that the PostgreSQL container starts before the backend container, but it does not guarantee that the database is ready to accept connections. The database may still be initializing when Flask tries to connect, causing "connection refused" errors. In production, this is solved using a wait-for-it script, retry logic, or health checks to ensure the database is fully ready before attempting a connection.
+
+    5. The compose file uses `volumes: - ./backend:/app` (a bind mount) instead of copying files at build time. What developer workflow does this enable? When would you remove the bind mount and switch to a copy-only Dockerfile — and why must you do that before deploying to production?
+  The bind mount (`./backend:/app`) allows developers to edit code locally and see changes instantly inside the container without rebuilding the image, enabling fast development. In production, bind mounts are removed and files are copied into the image to ensure consistency, security, and immutability. This prevents unexpected changes and ensures the deployed application is stable and reproducible.
