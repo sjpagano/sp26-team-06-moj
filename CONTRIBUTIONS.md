@@ -698,7 +698,7 @@ During development, we encountered a migration failure caused by SQLite’s rest
     * Repo Admin: `@pp31`
     * Process Lead: `@tiffyou`
     * Dev Lead: `@patelprr`
-    * QA Sentinel: ``@aidtison`
+    * QA Sentinel: `@aidtison`
 * **Summary of Work:** Containerized the full MoJ stack using Docker Compose, replacing localhost with service names. Verified that Flask, React, PostgreSQL, and Ollama run together and support end-to-end joke submission and AI rating.
 * 
 * **Evidence & Reflection:**
