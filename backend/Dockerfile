@@ -10,6 +10,6 @@ COPY . .
 EXPOSE 5000
 
 ENV FLASK_APP=app
-ENV FLASK_ENV=production
+ENV FLASK_ENV=development
 
 CMD ["flask", "run", "--host=0.0.0.0"]
