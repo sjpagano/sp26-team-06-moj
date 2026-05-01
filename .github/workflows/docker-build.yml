@@ -27,10 +27,18 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify Docker is available
-        run: docker --version && docker info
+        run: | 
+          docker --version
+          docker info
 
       - name: Build Docker image
-        run: docker build -f backend/Dockerfile -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" .
+        run: |
+          docker build -f backend/Dockerfile \
+            -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" \
+            -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" \
+            ./backend
 
       - name: Push Docker images
-        run: docker push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" && docker push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+        run: |
+          docker push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest"
+          docker push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
