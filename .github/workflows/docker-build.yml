@@ -32,11 +32,7 @@ jobs:
           docker info
 
       - name: Build Docker image
-        run: |
-          docker build -f backend/Dockerfile \
-            -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" \
-            -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" \
-            ./backend
+        run: docker build -f backend/Dockerfile -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" ./backend
 
       - name: Push Docker images
         run: |
