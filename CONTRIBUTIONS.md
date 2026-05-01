@@ -710,3 +710,10 @@ Inside a container, `localhost` refers to that container itself, not the host ma
 
     5. The compose file uses `volumes: - ./backend:/app` (a bind mount) instead of copying files at build time. What developer workflow does this enable? When would you remove the bind mount and switch to a copy-only Dockerfile — and why must you do that before deploying to production?
   The bind mount (`./backend:/app`) allows developers to edit code locally and see changes instantly inside the container without rebuilding the image, enabling fast development. In production, bind mounts are removed and files are copied into the image to ensure consistency, security, and immutability. This prevents unexpected changes and ensures the deployed application is stable and reproducible.
+
+# Cycle 3 Close — moj-c3-v1.0
+
+* **Date:** 2026-05-01
+* **Team Members:** `@aidtison`, `@pp31`, `@patelprr`, `@tiffyou`, `@sjpagano`
+* **Summary:** Cycle 3 transformed MoJ from a backend-only API into a full-stack application: a React frontend, role-based admin access with `@admin_required` enforcement, an Ollama-backed AI rating pipeline, and a single-command `docker compose up` that brings up Flask, React, Postgres, and Ollama together. The full MoJ project at close is a containerized full-stack joke service with authentication, RBAC, multi-dimensional ratings, structured JSON logging, an AI rating pipeline, and a CI pipeline running test, lint, and security checks on every push.
+* **Key Design Choice (one sentence):** Choosing per-route `@admin_required` over a `Blueprint.before_request` hook for visibility at the call site, accepting the default-fail-open risk that this places on PR review as the admin Blueprint grows.
