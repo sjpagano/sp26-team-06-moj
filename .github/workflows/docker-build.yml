@@ -19,34 +19,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Prepare Docker auth config
-        shell: bash
-        run: |
-          mkdir -p "$GITHUB_WORKSPACE/.docker"
-          AUTH=$(printf "%s:%s" "${{ github.actor }}" "${{ secrets.GITHUB_TOKEN }}" | base64 | tr -d '\n')
-          cat > "$GITHUB_WORKSPACE/.docker/config.json" <<EOF
-          {
-            "auths": {
-              "${{ env.REGISTRY }}": {
-                "auth": "$AUTH"
-              }
-            }
-          }
-          EOF
+      - name: Log in to registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify Docker is available
-        shell: bash
-        run: |
-          docker --version
-          docker info
+        run: docker --version && docker info
 
       - name: Build Docker image
-        shell: bash
-        run: |
-          docker --config "$GITHUB_WORKSPACE/.docker" build -f backend/Dockerfile -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" .
+        run: docker build -f backend/Dockerfile -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" -t "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" .
 
       - name: Push Docker images
-        shell: bash
-        run: |
-          docker --config "$GITHUB_WORKSPACE/.docker" push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest"
-          docker --config "$GITHUB_WORKSPACE/.docker" push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+        run: docker push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest" && docker push "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
